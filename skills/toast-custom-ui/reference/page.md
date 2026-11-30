@@ -23,6 +23,11 @@ Other block kinds: `piece` (a trusted drawing, approved by the person), `canvas`
 `conversation` (a chat beside the page), `links`. Read the interface guide (`interface(op=guide)`) and schema for
 the exact fields before writing a patch.
 
+A spread's presses (`on:`) work on a page as they do on the canvas, and the result lands back in the same block.
+The person knows the canvas as Outputs (결과물 in Korean): use their word when you speak to them. A saved view and
+a sealed family keep their versions: `block(op=versions, name=<uid or jar/family>)` lists them and
+`block(op=back)` returns to one, which can itself be undone.
+
 The frame: the page title sits at the top left; each block is its title row over one sheet (or nothing, with
 `surface: none`). A block's title already names it, so the spread inside does not need a second heading.
 
