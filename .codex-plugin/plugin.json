@@ -1,7 +1,7 @@
 {
   "name": "toast-skills",
-  "version": "0.5.0",
-  "description": "Skills for building with Toast: desk widgets, pages, mini apps and custom looks (values, images, motion, code) that come out right the first time.",
+  "version": "0.6.0",
+  "description": "Build complete Toast desktops and custom UI: functional widgets, menus, wallpaper, supported OS appearance, assets, motion and verified restoration.",
   "author": {
     "name": "Postlabs",
     "email": "contact@postlabs.dev"
@@ -18,13 +18,13 @@
   "skills": "./skills/",
   "interface": {
     "displayName": "Toast Skills",
-    "shortDescription": "Build Toast widgets, pages and mini apps right the first time.",
-    "longDescription": "toast-custom-ui: decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up.",
+    "shortDescription": "Build and restore complete Toast desktops and custom UI.",
+    "longDescription": "toast-desktop-widgets owns the complete desktop workflow; toast-custom-ui guides visual design, live-data components, previews and refinement.",
     "developerName": "Postlabs",
     "category": "Productivity",
     "capabilities": [],
     "defaultPrompt": [
-      "Make me a small desk widget in Toast."
+      "Build a complete desktop in Toast from my concept, including its widgets, wallpaper and supported appearance settings."
     ]
   }
 }

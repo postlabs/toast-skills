@@ -1,6 +1,6 @@
 {
   "name": "toast-skills",
-  "description": "Skills for building with Toast: desk widgets, pages, mini apps and custom looks (values, images, motion, code) that come out right the first time.",
+  "description": "Build complete Toast desktops and custom UI: functional widgets, menus, wallpaper, supported OS appearance, assets, motion and verified restoration.",
   "owner": {
     "name": "Postlabs",
     "email": "contact@postlabs.dev"
@@ -9,8 +9,8 @@
     {
       "name": "toast-skills",
       "source": "./",
-      "description": "Skills for building with Toast: desk widgets, pages, mini apps and custom looks (values, images, motion, code) that come out right the first time.",
-      "version": "0.5.0",
+      "description": "Build complete Toast desktops and custom UI: functional widgets, menus, wallpaper, supported OS appearance, assets, motion and verified restoration.",
+      "version": "0.6.0",
       "author": {
         "name": "Postlabs",
         "email": "contact@postlabs.dev"

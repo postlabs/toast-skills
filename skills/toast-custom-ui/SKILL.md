@@ -45,15 +45,17 @@ These make agent-built UI look generated. Each is fine when the content asks for
 - sections stacked in the order the data arrived, all at full width;
 - the opposite failure: a page stripped so bare that nothing leads and nothing is shown with care.
 
+## Desktop requests
+
+For a complete desktop, start with [Desktop widgets](../toast-desktop-widgets/SKILL.md): it covers wallpaper, menus, functional windows, supported taskbar appearance, assets, motion, placement and saved restoration. Keep this skill for the visual method. Discover current tool namespaces and read live contracts before using references.
+
 ## The method
 
 ### 1. Read the ask as checkpoints
 Restate each point in the person's words: "small", "one list", "this week", "on my desktop". Report against each
 at the end. A point you change or drop is said, never silent.
 
-Ask only when the purpose is unclear, it replaces something they have (a page, the menu, their look), it reaches
-outside the PC, the data source is unknown (whose stocks, which account), or the surface is decorative with no
-reference. Ask in plain words and invite a picture: "Do you have a screenshot, site or app whose look you want
+Ask only for a consequential missing choice, unknown data source or required approval. Honor authorization already given within its scope. For a decorative concept without a reference, choose a suitable reference unless a missing preference materially changes the result. Ask in plain words and invite a picture: "Do you have a screenshot, site or app whose look you want
 here?" Otherwise take the defaults and name them in the result: the worn look, the app's UI language for copy and
 dates, the nearest app pattern, refresh on open, the person's saved place for place-bound data.
 
@@ -126,9 +128,7 @@ you could not reach). One result, not your drafts; list the rounds in a line eac
 
 ## Looks in short
 A look is how the whole app reads: values (colour, type, spacing, corners), images, motion, and optionally redrawn
-parts, as one package. Start from a shipped look and fill as few layers as the ask needs. A look changes what the
-person already has, so it is always asked first, in plain words with pictures of it applied, and it always has a
-way back. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
+parts, as one package. Start from a shipped look and fill as few layers as the ask needs. A look changes existing surfaces: establish its scope, show a concrete preview, follow the live approval requirements and retain a way back. Do not repeatedly ask for authorization already given for the same scope. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
 
 ## Before you say done
 - The layout note exists and the picture matches it.
