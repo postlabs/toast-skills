@@ -38,8 +38,9 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
    weather and notes" is three pages: mail, weather, notes.
 3. **Data for each view.** Live data is a dough: `find(op=doughs, query=<what it reads>)`, then
    `find(op=spec, uid=<uid>)` for its inputs and output. Run it once with `bake(op=run)` to see real rows and the
-   field names. A dough that needs a sign-in the person has not given yet still goes on the page: say which sign-in
-   it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
+   field names. "My mail", "my calendar" and the like take the dough that reads every account the person connects,
+   so no account or service is chosen: never ask which one. A dough that needs a sign-in the person has not given
+   yet still goes on the page: say which sign-in it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
    (`keep`, below). When no dough fits, write one with the dough-authoring skill; never point a view at a URL.
 4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
    library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. A library
@@ -105,8 +106,9 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
 A view's live data is `source: {feed: {dough, inputs, refresh}}`. The feed runs the dough itself: at apply, when the
 page opens, and on its schedule. `refresh`: `on_open` (default), `manual`, `{every_minutes: N}` or
 `{at: ["07:30"], days?: [...]}`. Today's weather is `{at: ["06:00"]}` or `{every_minutes: 60}`; mail is
-`{every_minutes: 15}`. Inputs the person must choose (a city, an account) come from the request or from what the
-dough already knows; ask only when nothing gives it.
+`{every_minutes: 15}`. An input (a city, a query) comes from the request, from what the dough already knows (its default, the
+person's saved place), or is left to the dough's default. Ask nothing while building; name the defaults you took
+in the answer, and the person changes them later.
 
 ## Notes and other kept rows
 
