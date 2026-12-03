@@ -10,7 +10,7 @@
       "name": "toast-skills",
       "source": "./",
       "description": "Build Toast desks and custom UI: pages and their views on the desktop, feeds that fill them, where each page sits, the desk's look, and drawings no layout shows.",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": {
         "name": "Postlabs",
         "email": "contact@postlabs.dev"
