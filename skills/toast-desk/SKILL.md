@@ -1,0 +1,154 @@
+---
+name: toast-desk
+description: Build or change the person's Toast desk from a plain request ("a desk with my mail, the weather and a notes page", "put my calendar on my desktop", "make the inbox page smaller"). Covers the desk's pages, the views on each page, the feeds that fill them, where each page sits on screen and the desk's look. Use for any desk, page-on-the-desktop or desk look request; pair with toast-custom-ui only when a view must be drawn from code.
+---
+
+# Build a desk
+
+A desk is everything Toast puts on the person's screen outside the app window: its pages, where each one sits, and
+one look. You build it with the Toast tools alone: `interface` writes it, `find` and `bake` supply the data,
+`desktop` reads the screen and lists the pages. Everything a desk needs is reachable through those tools. Never call
+Toast's HTTP API, read its source, or search the disk for its files; if a tool cannot do something, say so.
+
+## Words
+
+Say **desk**, **page** and **view** to the person. A view is one part of a page: a list, a chart, a form, a note.
+The tools' fields use other names: a view is a `block`, a library layout is a `spread`, where a page sits is a
+`window`. Use those names only inside tool calls.
+
+## What a desk is in the configuration
+
+`interface(op=read)` returns the configuration and its `revision`:
+
+- `pages`: every page by path, `/pages/<name>` (lowercase, one segment). A page has `title`, `icon` and `blocks`
+  (its views, top to bottom).
+- `desks`: every desk the person has, by id (lowercase, dashes): `{title, pages: [paths], windows, look}`. A page
+  sits on one desk.
+- `desk`: the id of the desk that is on screen, or absent when the person has none yet.
+- `windows`: where each page of the desk that is on sits. A desk that is not on keeps its places in its own
+  `windows`.
+- `desktop.displays`: the screens and their work areas, for sizes.
+
+## Build it in this order
+
+1. **Read.** `interface(op=read)`. Note `revision`, `desk`, the desks and their pages. Building a new desk never
+   removes or changes the person's other desks or pages.
+2. **Plan each page** from the request, one page per thing the person named unless two belong together. For each
+   page decide in one line: what the person comes to it for, which view leads, its size. "A desk with my mail, the
+   weather and notes" is three pages: mail, weather, notes.
+3. **Data for each view.** Live data is a dough: `find(op=doughs, query=<what it reads>)`, then
+   `find(op=spec, uid=<uid>)` for its inputs and output. Run it once with `bake(op=run)` to see real rows and the
+   field names. A dough that needs a sign-in the person has not given yet still goes on the page: say which sign-in
+   it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
+   (`keep`, below). When no dough fits, write one with the dough-authoring skill; never point a view at a URL.
+4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
+   library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. A library
+   layout follows the desk's look on its own. Draw a view from code (a sealed piece, toast-custom-ui) only when no
+   library layout can show it.
+5. **Write it in one apply** (shape below): `interface(op=validate)` first with the same patch, fix what it
+   refuses, then `interface(op=apply)`. A request to build something new is the go: build it without asking.
+   When the read had no `desk`, follow with `interface(op=switch_desk, desk=<id>, revision=<new revision>)` so this
+   desk is the one the person sees when they turn the desk on.
+6. **Look at it.** The answer carries a picture of each page it placed and `feeds` (how each first run ended).
+   Check the picture shows the data; `interface(op=preview, windows=[<window id>], full=true)` shows one page at
+   full size.
+7. **Tell the person** what is on the desk, what each page shows, which sign-ins are still needed, and how to see it
+   (below).
+
+## The apply
+
+```json
+{
+  "op": "apply",
+  "revision": 12,
+  "patch": {
+    "pages": {
+      "/pages/mail": {"title": "Mail", "icon": "inbox", "blocks": [
+        {"id": "inbox", "kind": "spread", "title": "Inbox",
+         "layout": [{"spread": "<layout uid>", "slots": {"items": "result.messages"}}],
+         "source": {"feed": {"dough": "<dough uid>", "inputs": {}, "refresh": {"every_minutes": 15}}}}]},
+      "/pages/notes": {"title": "Notes", "icon": "file", "blocks": [
+        {"id": "notes", "kind": "spread", "title": "Notes",
+         "layout": [{"spread": "<layout uid>", "slots": {"items": "keep"}}],
+         "keep": {"as": "list", "key": "id"}}]}
+    },
+    "put_desks": {"home": {"title": "Home", "pages": ["/pages/mail", "/pages/notes"],
+      "windows": [
+        {"id": "mail", "page": "/pages/mail", "kind": "card", "place": {"corner": "top-right", "width": 380, "height": 520}},
+        {"id": "notes", "page": "/pages/notes", "kind": "card", "place": {"corner": "bottom-right", "width": 380, "height": 360}}]}}
+  }
+}
+```
+
+- The `layout` entry's exact shape (spread uid, slots, knobs) comes from `interface(op=schema,
+  sections=["examples"])` and the layout's contract; copy them, do not guess. Slot paths start at the dough's whole
+  output (`result.<port>...`), or `keep` for kept rows.
+- A new desk goes in `put_desks` with its pages and their places in its own `windows`.
+- Changing the desk that is on: send the edited pages, and place a page with `add_windows` (`remove_windows` takes
+  one away). `put_desks` on the desk that is on replaces its page list, so send all of it.
+- Each sent page replaces the saved page whole; a view the saved page has and the sent page lacks must be named in
+  `remove_blocks`.
+
+## What a page on the desk holds
+
+- One job per small page, three or four things to touch at most: a desk page is glanced at, an app page is worked
+  in. One figure that is the page's whole job may be large; everything else is body size.
+- Each view keeps three parts apart: what it shows (a layout), what fills it (a feed's dough) and, only where
+  judgment is needed (summarise, interpret, write), an agent. Showing saved data, refreshing and arithmetic need
+  no agent.
+- No box inside the page's own card, no grip strips or menu dots. A layout meant for a full page that draws its own
+  border or is too large for a small page is the case for a sealed piece.
+- Restyling keeps what the person already approved: their right-click menus, refresh and kept rows.
+
+## Feeds
+
+A view's live data is `source: {feed: {dough, inputs, refresh}}`. The feed runs the dough itself: at apply, when the
+page opens, and on its schedule. `refresh`: `on_open` (default), `manual`, `{every_minutes: N}` or
+`{at: ["07:30"], days?: [...]}`. Today's weather is `{at: ["06:00"]}` or `{every_minutes: 60}`; mail is
+`{every_minutes: 15}`. Inputs the person must choose (a city, an account) come from the request or from what the
+dough already knows; ask only when nothing gives it.
+
+## Notes and other kept rows
+
+A view with `keep: {as: "list", key: "id"}` and no feed holds the person's own rows. Fill or edit them with
+`interface(op=keep, page=<path>, block=<id>, action=put, rows=[...])`. `keep: {as: "series"}` on a fed view keeps
+a history of every run.
+
+## Where a page sits
+
+Each place is `{id, page, kind, place}`:
+
+- `kind`: `card` for a small page on the desktop (the usual one), `pinned` for one that stays above other windows,
+  `wallpaper` for one under the desktop icons that takes no clicks, `normal` for an ordinary window.
+- `place`: `{corner: top-right | top-left | bottom-right | bottom-left | center, width, height, display?}`. Toast
+  keeps it on screen. `controls_visibility`: `hover` (default), `always` or `never` for the page's bar controls. 380×520 is small; a card is as tall as its content up to the height given. Spread pages over
+  the corners so they do not cover each other.
+- A desk shows 12 pages at most.
+
+## The desk's look
+
+The desk wears one look, separate from the app's colours. Give the new desk a look in `put_desks.<id>.look`: a
+whole look package (`version`, `id`, `name`, `tokens`, optional `wallpaper`). Its exact fields and token names are in
+`interface(op=schema, sections=["theme_v2"])`; start from an installed look (`interface(op=themes)`) and change its
+values. `wallpaper` is the Windows background while the desk is on: a picture embedded as `data:image/...`, or a
+Windows stock picture by name (`windows:<folder>/<file>`). Leave `look` out for the stock look. Never change the
+app's own look (`patch.look`, `patch.theme`) for a desk.
+
+## Seeing it on screen
+
+Only the person turns the desk on, from Toast's tray menu. Never turn it on and never call `desktop(op=desk_off)`
+unless they ask. `switch_desk` only for a person with no desk yet, or when they ask to switch; otherwise tell them
+the new desk is in the desk bar.
+`desktop(op=desk)` says whether the desk is on; `desktop(op=pages)` lists the pages of the desk that is on, and
+`page_show` / `page_hide` show or hide one.
+
+## Changing a desk later
+
+Read first; send only what changes. To restyle a view, change its layout's knobs or pick another layout; its feed
+stays. To move or resize a page, `add_windows` with the same id and the new `place`. To remove a page, remove its
+place and its page together. `interface(op=undo)` takes back the last change.
+
+## Sharing a desk
+
+`interface(op=export_bundle, pages=[...], name=...)` writes the desk's pages, views and feeds as a package; the
+person's data and sign-ins never go in it. `check_bundle` then `import_bundle` installs one.

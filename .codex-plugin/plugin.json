@@ -1,7 +1,7 @@
 {
   "name": "toast-skills",
   "version": "0.6.0",
-  "description": "Build complete Toast desktops and custom UI: functional widgets, menus, wallpaper, supported OS appearance, assets, motion and verified restoration.",
+  "description": "Build Toast desks and custom UI: pages and their views on the desktop, feeds that fill them, where each page sits, the desk's look, and drawings no layout shows.",
   "author": {
     "name": "Postlabs",
     "email": "contact@postlabs.dev"
@@ -11,7 +11,7 @@
   "keywords": [
     "toast",
     "ui",
-    "widget",
+    "desk",
     "design",
     "desktop"
   ],
@@ -19,12 +19,12 @@
   "interface": {
     "displayName": "Toast Skills",
     "shortDescription": "Build and restore complete Toast desktops and custom UI.",
-    "longDescription": "toast-desktop-widgets owns the complete desktop workflow; toast-custom-ui guides visual design, live-data components, previews and refinement.",
+    "longDescription": "toast-desk builds a desk from one request: pages, views, feeds, places and look; toast-custom-ui guides visual design and drawings no layout shows.",
     "developerName": "Postlabs",
     "category": "Productivity",
     "capabilities": [],
     "defaultPrompt": [
-      "Build a complete desktop in Toast from my concept, including its widgets, wallpaper and supported appearance settings."
+      "Build me a desk with my mail, today's weather and a notes page."
     ]
   }
 }

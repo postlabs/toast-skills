@@ -1,6 +1,6 @@
 ---
 name: toast-custom-ui
-description: Design and build something a person will look at in Toast — a page, a dashboard, a desk widget, a pop-out, a mini app, a sealed atom or window — or change the app's look (colours, type, corners, pictures, motion, redrawn parts). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (interface pages, windows, pieces, spreads, sealed atoms, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
+description: Design and build something a person will look at in Toast — a page, a dashboard, a page on a desk, a pop-out, a mini app, a sealed atom or window — or change the app's look (colours, type, corners, pictures, motion, redrawn parts). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (interface pages, windows, pieces, spreads, sealed atoms, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
 ---
 
 # Design in Toast
@@ -47,7 +47,7 @@ These make agent-built UI look generated. Each is fine when the content asks for
 
 ## Desktop requests
 
-For a complete desktop, start with [Desktop widgets](../toast-desktop-widgets/SKILL.md): it covers wallpaper, menus, functional windows, supported taskbar appearance, assets, motion, placement and saved restoration. Keep this skill for the visual method. Discover current tool namespaces and read live contracts before using references.
+A desk, its pages, their feeds, places and look are built with [Build a desk](../toast-desk/SKILL.md). Keep this skill for the visual method and for drawing what no library layout shows. Discover current tool namespaces and read live contracts before using references.
 
 ## The method
 
@@ -92,7 +92,7 @@ wrapping title. Get the frame right before the content. The details for each kin
 | Building | Read |
 |---|---|
 | A page, a dashboard, a list someone works through | `reference/page.md` |
-| A desk widget, a pinned card, a pop-out, a wallpaper window; what a desk tool is made of | `reference/widget.md` |
+| A desk: its pages, places, feeds and look | `../toast-desk/SKILL.md` |
 | A drawing no spread makes: a sealed atom or piece, outside libraries | `reference/sealed.md` |
 | The app's look: colours, type, pictures, motion, redrawn parts | `reference/looks.md` |
 | How to picture each surface | `reference/capture.md` |
@@ -136,4 +136,4 @@ parts, as one package. Start from a shipped look and fill as few layers as the a
 - No generated default is left without a reason.
 - The checkpoints are answered, the defaults named, what was not seen said.
 
-Keep the window header pinned and show a scrollbar when the widget body overflows. For desktop widget sets, also follow [Desktop widgets](../toast-desktop-widgets/SKILL.md).
+Keep a desk page's header pinned and show a scrollbar when its body overflows. For a whole desk, also follow [Build a desk](../toast-desk/SKILL.md).

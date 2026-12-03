@@ -1,6 +1,6 @@
 # Design a look
 
-Use [look recipes](look-recipes.md) for current operations and contracts. For an entire desktop, pair this with [Desktop widgets](../../toast-desktop-widgets/SKILL.md).
+Use [look recipes](look-recipes.md) for current operations and contracts. For a desk's own look, see [Build a desk](../../toast-desk/SKILL.md).
 
 Decide the composition from the user's purpose and visual direction. Reuse a fitting installed look and extend only the layers needed. Keep values, art, controls and motion coherent across menus and content, including empty, loading and disconnected states.
 

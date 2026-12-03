@@ -1,4 +1,4 @@
-# Outside libraries and references for widgets, pages and mini-apps
+# Outside libraries and references for desk pages, app pages and mini-apps
 
 **Bottom line.** Every library below was loaded inside a real sealed frame (18 of 18 pins load, light and dark).
 The pin lines in §2 can be copied as they are. Use a pinned icon set and font instead of hand-drawn SVG icons and
@@ -39,10 +39,7 @@ Cause: `foundation/atoms/sealed/atom.tsx:60` reads the conversation id from the 
 `[data-chat-id]`. The picture capture has none, so `chat=''` makes the consent call look only in the library
 and it returns 404 (`/v1/sealed-consent` → 200 with `chat=<id>`, 404 without; checked with curl).
 So a blank or "not installed" draft picture before finalize is a capture bug, not a family bug.
-**Workaround that works today:** load the frame headless and screenshot it with
-`scripts/probe_frame.mjs <frame url> <png> <json> [dark]`. Frame URL:
-`http://atoms.localhost:<API_PORT>/api/v1/sealed/frame?jar=<handle.set>&family=<f>&atom=<a>&chat=<PEEL_CHAT_SESSION>`.
-Change the data it posts to your own.
+Picture a draft with `interface(op=preview, piece={jar, family, atom, chat, data})` instead.
 
 ---
 
@@ -90,7 +87,7 @@ js_deps:
   petite-vue: petite-vue@0.4.1/dist/petite-vue.es.js  # 16 KB, v-scope on plain HTML
   lit-html: lit-html@3.3.3/lit-html.js                # 7 KB templates
 ```
-Plain DOM is fine for most widgets. Use `htm-preact` once there are lists with state, tabs or forms.
+Plain DOM is fine for most small pages. Use `htm-preact` once there are lists with state, tabs or forms.
 
 ### Charts
 ```yaml
@@ -175,7 +172,7 @@ not their type scale.
 - **No drama** (T5): no glows, share bars, delta chips or badges unless they carry the decision. One colour accent.
 - **One surface** (T6): the window is the card. No inner bordered card, no header card.
 
-### Widget (desk window `kind: card | pinned`, roughly 240–360 px wide)
+### A small page on a desk (`kind: card | pinned`, roughly 240–360 px wide)
 - One job. Window bar, then a few 13 px rows (name 500, value 400 aligned right, tabular numbers). Readable in 2 s.
 - 3–4 targets at most (Windows guidance). No scrollbars: show the top N and put "N more" as a word.
 - On wallpaper (`kind: wallpaper`), use a 40–60 % neutral scrim behind the text, not a glow.
@@ -203,7 +200,7 @@ the window. Light and dark both checked.
 
 ## 5. "Choose a look": the procedure before building
 
-1. **Name the surface and host** in one line: widget, page, dashboard or popout. Frame (canvas
+1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Frame (canvas
    or sealed spread) or piece (app window). Which `kind` of window.
 2. **Look at what the user already has:** their worn look (`interface op=read`, `op=skin_values`) and
    pages that already exist. A new piece must look like it belongs next to them.
@@ -213,12 +210,12 @@ the window. Light and dark both checked.
    low-chroma neutrals; Apple widget: one job". Then check each against the bar in SKILL.md: a reference never overrides it. Put the three lines in your plan or result so
    a reviewer can check the build against them.
 5. **Ask, or decide.** Ask with AskUserQuestion when the piece is personal or decorative
-   (widget look, wallpaper, the app's look), when the user named a vibe that two refs read differently,
+   (a desk's look, wallpaper, the app's look), when the user named a vibe that two refs read differently,
    or when there is no look signal at all. Give 2–3 options, each a ref plus a `preview`
    mockup (ASCII or a short spec), recommended first. Otherwise decide: use "Toast
    native" (§4) and say which refs you followed.
 6. **Lock the tokens before writing code:** inherited font, one accent (brand), host radius, 4 px spacing,
    13/12 px only, and dark mode. Then write the pins from §2.
-7. **Build, then see it.** Screenshot light and dark with `scripts/probe_frame.mjs` for frames, `scripts/piece-probe.mjs` for
-   pieces, and `scripts/see-it.mjs desk` for the live desk window. Compare against the mood board lines and the §4 surface
-   checklist before showing the user (the see-it loop).
+7. **Build, then see it.** Picture it light and dark with `interface(op=preview, piece=..., look=...)` for pieces
+   and `interface(op=preview, windows=[id], full=true)` for the page on the desk. Compare against the mood board lines and the §4 surface
+   checklist before showing the user (the look loop).

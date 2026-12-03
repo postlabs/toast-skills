@@ -1,5 +1,5 @@
 {
   "name": "toast-skills",
   "version": "0.6.0",
-  "description": "Build complete Toast desktops and custom UI: functional widgets, menus, wallpaper, supported OS appearance, assets, motion and verified restoration."
+  "description": "Build Toast desks and custom UI: pages and their views on the desktop, feeds that fill them, where each page sits, the desk's look, and drawings no layout shows."
 }
