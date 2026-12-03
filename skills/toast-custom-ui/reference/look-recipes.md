@@ -4,7 +4,7 @@ Read the live interface guide and relevant schema sections before authoring. Dis
 
 ## Choose the layers
 
-Start from the current look or an installed one that fits. Use values for palette, typography, spacing and geometry; images for artwork and frames; named motion for supported transitions; and code where those layers cannot express the intended structure or behavior. Judge by the desired result, not keywords. For whole-desktop work also read [Desktop widgets](../../toast-desktop-widgets/SKILL.md).
+Start from the current look or an installed one that fits. Use values for palette, typography, spacing and geometry; images for artwork and frames; named motion for supported transitions; and code where those layers cannot express the intended structure or behavior. Judge by the desired result, not keywords. For a whole desk also read [Desks](../../toast-desk/SKILL.md).
 
 ## Install and revise
 
