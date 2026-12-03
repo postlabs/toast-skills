@@ -106,9 +106,10 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
 A view's live data is `source: {feed: {dough, inputs, refresh}}`. The feed runs the dough itself: at apply, when the
 page opens, and on its schedule. `refresh`: `on_open` (default), `manual`, `{every_minutes: N}` or
 `{at: ["07:30"], days?: [...]}`. Today's weather is `{at: ["06:00"]}` or `{every_minutes: 60}`; mail is
-`{every_minutes: 15}`. An input (a city, a query) comes from the request, from what the dough already knows (its default, the
-person's saved place), or is left to the dough's default. Ask nothing while building; name the defaults you took
-in the answer, and the person changes them later.
+`{every_minutes: 15}`. Fill each input in this order: the request; the person's saved choices (`destinations`, a saved place);
+the dough's own default; the most likely value from the PC itself (its region and time zone give the city for
+"today's weather"). A required input is never a reason to ask. Ask nothing while building: name each value you
+chose in the answer, and the person changes it later.
 
 ## Notes and other kept rows
 
