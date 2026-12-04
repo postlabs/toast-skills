@@ -76,7 +76,8 @@ Before binding one, read its contract (`find(op=spreads, uid=...)`): slots name 
 
 ## Composing your own block
 
-When no spread fits a section, compose one from the primitives instead of drawing code: `stack`, `grid`,
+When no spread fits a section, compose one from the primitives; when they cannot reach the design either, draw
+it as a sealed atom (`sealed.md`). The primitives: `stack`, `grid`,
 `cluster`, `repeat`, `when`, `text` (with a `role` and an optional `tone`), and small atoms (`card`, `iconBox`,
 `progress`, `divider`, `badge`, `avatar`, `statusText`). The frontend manual lists every atom and prop:
 `skin(op=contract, section=index)`, then `skin(op=contract, section=components, name=<name>)`. Do not use a prop the manual does not list.

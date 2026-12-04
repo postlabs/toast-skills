@@ -80,8 +80,9 @@ Before building, find a finished surface to hold yours against:
 - the person's own reference, if they gave one: it outranks everything here;
 - `examples/gallery/` — finished Toast pages with the note that made them; open the pictures;
 - the closest shipped spreads, searched by form (`find(op=spreads, query=<form in the person's words>)`, one search
-  per block of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the two closest with
-  your data before deciding; a spread you have not seen drawn is a guess.
+  per block of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the closest with your
+  data before deciding; a spread you have not seen drawn is a guess. When none comes close, your own drawing is
+  the picture to build (step 4).
 
 Name the picture you are beating in your plan. A spread the person has praised is kept, not redrawn.
 
@@ -97,8 +98,8 @@ wrapping title. Get the frame right before the content. The details for each kin
 | The app's look: colours, type, pictures, motion, redrawn parts | `reference/looks.md` |
 | How to picture each surface | `reference/capture.md` |
 
-Use a spread where it already draws the design. Where the person asked for a design no spread draws, write your
-own drawing for that part and say why in one line. Never a second token system,
+Use a spread where it already draws the design well. Where none does, write your own drawing for that part and
+say why in one line. Never a second token system,
 engine or hand-made mockup.
 
 ### 5. Look, critique, refine

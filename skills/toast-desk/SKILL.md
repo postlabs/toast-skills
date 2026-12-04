@@ -44,8 +44,8 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
    (`keep`, below). When no dough fits, write one with the dough-authoring skill; never point a view at a URL.
 4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
    library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. A library
-   layout follows the desk's look on its own. Draw a view from code (a sealed piece, toast-custom-ui) only when no
-   library layout can show it.
+   layout follows the desk's look on its own, so try one first. Where the closest one drops, clips or flattens what
+   the view needs, draw it from code instead (a sealed view, toast-custom-ui).
 5. **Write it in one apply** (shape below): `interface(op=validate)` first with the same patch, fix what it
    refuses, then `interface(op=apply)`. A request to build something new is the go: build it without asking.
    When the read had no `desk`, follow with `interface(op=switch_desk, desk=<id>, revision=<new revision>)` so this
