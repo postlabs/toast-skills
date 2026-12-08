@@ -1,6 +1,6 @@
-"""ui-lint: check a piece / sealed atom / page source against the bar in SKILL.md.
+"""ui-lint: check an own view or page source against the bar in SKILL.md.
 
-    python ui-lint.py <atom.js | folder> [--json]
+    python ui-lint.py <view.js | folder> [--json]
 
 Finds what code can show before any picture is taken. Each finding has a rule (T1-T7 =
 type, colour and surface rules, R* = critique checks), a severity (major | minor | info), a line and
@@ -76,7 +76,7 @@ def lint(path: Path):
         out.append({"rule": rule, "severity": sev, "file": path.name, "line": ln, "message": msg, "source": src})
 
     # T3 / R3: app font, inherited
-    # A sealed frame cannot inherit: it pins the worn look's font, Pretendard by default.
+    # An isolated frame cannot inherit: it pins the worn look's font, Pretendard by default.
     frame_pin = re.compile(r"^\s*['\"]?(var\(\s*--type-family-sans|pretendard)", re.I)
     for m in FONT_FAMILY.finditer(text):
         val = m.group(1)
@@ -110,7 +110,7 @@ def lint(path: Path):
     for m in GLYPH_BUTTON_NAMES.finditer(text):
         add("T2", "minor", m.start(), f"'{m.group(1)}' control is a grip/kebab/dots glyph — use a clear icon or put it in the right-click menu")
 
-    # R4: tokens, not raw colours
+    # R4: look values, not raw colours
     spans = var_spans(text)
     raw = [m for m in CSS_COLOR.finditer(text) if not inside(m.start(), spans)]
     # ignore colours in object literals of file-type palettes etc. only if they are in JS maps: still report, as info

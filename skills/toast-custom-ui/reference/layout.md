@@ -51,12 +51,12 @@ holds cards gets no card of its own.
 
 ## Signs a surface was not decided
 
-- Blocks are in the order the data arrived or the order the ask listed them.
-- Every block is the same width, or the same box.
+- Views are in the order the data arrived or the order the ask listed them.
+- Every view is the same width, or the same box.
 - A single number has a box as large as a list.
 - The thing to act on is neither first nor marked.
 - Colour appears on more than the one thing that needs the person.
-- You cannot say in one sentence what a block is for.
+- You cannot say in one sentence what a view is for.
 - The note would read the same for anyone's dashboard: nothing in it comes from this subject.
 - Nothing is memorable, or everything tries to be: no single place took the craft.
 - Structure that says nothing: a label over every heading, a chip on every row, numbers on

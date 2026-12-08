@@ -1,8 +1,7 @@
 {
-  "version": 2,
-  "id": "user-ink-tokens-only",
-  "name": "Ink (tokens only: the trap)",
-  "tokens": {
+  "id": "user-ink-values-only",
+  "name": "Ink (values only: the trap)",
+  "values": {
     "--bg-brand": "#2f5d50",
     "--ramp-brand": "#2f5d50, #1f3f36",
     "--text-brand-on": "#ffffff",

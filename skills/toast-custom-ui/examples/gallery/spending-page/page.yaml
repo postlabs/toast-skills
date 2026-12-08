@@ -1,6 +1,6 @@
 title: 이번 달 지출
 width: reading
-blocks:
+views:
 - layout:
   - spread: postlab.sp-3baab7778a594bfd80e44fbceb28bde4
     knobs:

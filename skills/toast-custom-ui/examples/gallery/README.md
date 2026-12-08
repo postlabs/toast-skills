@@ -9,4 +9,4 @@ to copy their content, but to hold your result to the same finish.
 | `spending-page/` | A reading-width page. The headline states the finding (spent, and against last month); the purchases lead with the shop's photos; amounts are short and right-aligned; the rest folds under "N more". No chart: the headline already answers the comparison. |
 | `status-page/` | A plan with one step waiting on the person. That step leads as a band with a bell, saying what to do and why now; under it the headline states where things stand, one split bar, then every step with colour only on the one that is the person's turn and the one in motion. |
 
-Each `note.md` holds the layout note; `page.yaml` is the page (blocks, spreads, slots); `value.json` is its data.
+Each `note.md` holds the layout note; `page.yaml` is the page (views, spreads, slots); `value.json` is its data.

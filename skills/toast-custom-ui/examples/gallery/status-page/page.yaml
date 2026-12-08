@@ -1,6 +1,6 @@
 title: 이사 준비
 width: reading
-blocks:
+views:
   - surface: none
     spread: postlab.sp-f7539ca9988f41b79ae68e4099b2035a
     slots: {label: lead.label, detail: lead.detail}

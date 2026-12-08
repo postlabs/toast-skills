@@ -1,7 +1,7 @@
 # Pages and dashboards
 
-A page is a menu entry or a window's content: a title, then blocks top to bottom. The page draws the frame; you
-decide what goes in each block, how wide the page is and what leads.
+A page is a menu entry or a window's content: a title, then views top to bottom. The page draws the frame; you
+decide what goes in each view, how wide the page is and what leads.
 
 ## What a page can say
 
@@ -9,37 +9,36 @@ decide what goes in each block, how wide the page is and what leads.
 /pages/<name>:
   title: <page title>
   width: full | reading        # reading: one calm column (about 512 px), for rows and text
-  arrangement: stack | columns # columns: blocks two across on a wide window; only for true peers
-  blocks:
+  arrangement: stack | columns # columns: views two across on a wide window; only for true peers
+  views:
     - id: <name>
       kind: spread
-      title: <block heading>   # optional; the block's own title row
-      surface: sheet | none    # sheet (default): one sheet under the block. none: the content is its own cards or band
-      layout: [ {spread, slots, knobs}, ... ]   # one or more spread instances, stacked inside this one block
+      title: <view heading>    # optional; the view's own title row
+      surface: sheet | none    # sheet (default): one sheet under the view. none: the content is its own cards or band
+      layout: [ {spread, slots, knobs}, ... ]   # one or more spread instances, stacked inside this one view
       value: {...}             # the data the instances read; or source: a feed that fills it
 ```
 
-Other block kinds: `piece` (a trusted drawing, approved by the person), `canvas` (a chat's canvas pane),
-`conversation` (a chat beside the page), `links`. Read the interface guide (`interface(op=guide)`) and schema for
+Other view kinds: `own` (the person's own code, approved by them; `jar`, `view`, `entry`), `outputs` (a chat's
+Outputs, or one `section` of it), `conversation` (a chat beside the page), `links`. Read the interface guide (`interface(op=guide)`) and schema for
 the exact fields before writing a patch.
 
-A spread's presses (`on:`) work on a page as they do on the canvas, and the result lands back in the same block.
-The person knows the canvas as Outputs (결과물 in Korean): use their word when you speak to them. A saved view and
-a sealed family keep their versions: `block(op=versions, name=<uid or jar/family>)` lists them and
-`block(op=back)` returns to one, which can itself be undone.
+A spread's presses (`on:`) work on a page as they do in Outputs (결과물 in Korean), and the result lands back in
+the same view. A saved spread and an own view keep their versions: `versions(op=list, name=<uid or jar/view>)`
+lists them and `versions(op=back, name=...)` returns to one, which can itself be undone with `back`.
 
-The frame: the page title sits at the top left; each block is its title row over one sheet (or nothing, with
-`surface: none`). A block's title already names it, so the spread inside does not need a second heading.
+The frame: the page title sits at the top left; each view is its title row over one sheet (or nothing, with
+`surface: none`). A view's title already names it, so the spread inside does not need a second heading.
 
 ## Choosing the page's shape
 
 - **One column of rows or text** (a list someone works through, a spending page, a plan): `width: reading`. The
   eye reads down one line; nothing stretches across an empty half. See `examples/gallery/`.
 - **Something wide by nature** (a week of seven days, a table with many columns, a chart over months): `width:
-  full`, and that block gets the width. Do not put a one-line block at full width beside it in equal weight.
+  full`, and that view gets the width. Do not put a one-line view at full width beside it in equal weight.
 - **Two peers** (two accounts, two plans compared): `arrangement: columns`. Not for a lead and its detail.
-- **How many blocks:** one per question in the layout note. Several spread instances that answer one question go
-  in one block's `layout` (a headline, then its rows), so they share one sheet.
+- **How many views:** one per question in the layout note. Several spread instances that answer one question go
+  in one view's `layout` (a headline, then its rows), so they share one sheet.
 
 ## Treating the lead
 
@@ -57,12 +56,12 @@ The rest of the page is quieter: neutral rows, one heading level, no accent.
 
 ## Parts that read well, by what a section shows
 
-Search by form to find more (`find(op=spreads, query=...)`); these are known to draw well on a page.
+Search by format to find more (`find(op=spreads, query=...)`); these are known to draw well on a page.
 
 | The section shows | Spread | Notes |
 |---|---|---|
-| Where a plan or job stands, and each step | `status_verdict` composite `postlab.sp-816752b3e5ee4bb2a7656ae160c4e659` | Headline, one split bar, each check with its state. Tone only on steps that need the person (`warning`) or are moving (`info`). |
-| Money spent and on what | `feature_lead` + `record_ledger` `postlab.sp-bbdecacc140245f883afdc536c830d06` + `expandable` with `rows` | Photos lead the rows when the source has them; amounts right-aligned, short (21.9만). The `spend_summary` composite bundles these. |
+| Where a plan or job stands, and each step | `status_verdict` spread `postlab.sp-816752b3e5ee4bb2a7656ae160c4e659` | Headline, one split bar, each check with its state. Tone only on steps that need the person (`warning`) or are moving (`info`). |
+| Money spent and on what | `feature_lead` + `record_ledger` `postlab.sp-bbdecacc140245f883afdc536c830d06` + `expandable` with `rows` | Photos lead the rows when the source has them; amounts right-aligned, short (21.9만). The `spend_summary` spread bundles these. |
 | A week | `week_calendar` `postlab.sp-3a9a1915c3fd4f99a0f6b2f793a6067d` | Seven days, today outlined. Keep it whole; it is usually the page's craft. |
 | Today's hours | `day_timeline` `postlab.sp-3d99b91b2c71422b9062ba3b3e828a7e` | Trim with `hourStart`/`hourEnd`. |
 | A to-do list | `task_list` `postlab.sp-327f35e24cd54ab9bcefe4be07d7fb01` | Done rows in `doneItems`; `layout: flow` in narrow places. |
@@ -74,18 +73,19 @@ Search by form to find more (`find(op=spreads, query=...)`); these are known to 
 
 Before binding one, read its contract (`find(op=spreads, uid=...)`): slots name *fields*, not literal text.
 
-## Composing your own block
+## Composing your own spread
 
-When no spread fits a section, compose one from the primitives; when they cannot reach the design either, draw
-it as a sealed atom (`sealed.md`). The primitives: `stack`, `grid`,
-`cluster`, `repeat`, `when`, `text` (with a `role` and an optional `tone`), and small atoms (`card`, `iconBox`,
-`progress`, `divider`, `badge`, `avatar`, `statusText`). The frontend manual lists every atom and prop:
-`skin(op=contract, section=index)`, then `skin(op=contract, section=components, name=<name>)`. Do not use a prop the manual does not list.
+When no spread fits a section, compose one from library parts (`render` spec `define: {name, slots, knobs?,
+render}`, starting from a fitting spread's render tree); when they cannot reach the design either, draw it as an
+own view (`own-views.md`). The parts: `stack`, `grid`, `cluster`, `repeat`, `when`, `text` (with a `role` and an
+optional `tone`), and small parts (`card`, `iconBox`, `progress`, `divider`, `badge`, `avatar`, `statusText`).
+`find(op=parts)` lists every part; `find(op=parts, names=[<name>])` reads its props and what spreads bind to them.
+Prefer props spreads already use.
 
 - A grid of siblings shares one height; a row that opens with a title keeps its quiet parts (count, chip) on the
   title's line.
 - Give colour with a text `tone` rather than a chip.
-- Keep the shipped spread when it is good and only your section is missing; do not rebuild a page from primitives
+- Keep the shipped spread when it is good and only your section is missing; do not rebuild a page from parts
   to escape one weak part.
 
 ## Known limits (say so rather than work around them)

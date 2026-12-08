@@ -1,6 +1,6 @@
-# Outside libraries and references for desk pages, app pages and mini-apps
+# Outside libraries and references for desk pages, app pages and own views
 
-**Bottom line.** Every library below was loaded inside a real sealed frame (18 of 18 pins load, light and dark).
+**Bottom line.** Every library below was loaded inside a real own-view frame (18 of 18 pins load, light and dark).
 The pin lines in §2 can be copied as they are. Use a pinned icon set and font instead of hand-drawn SVG icons and
 system-ui text.
 
@@ -8,38 +8,37 @@ system-ui text.
 
 ## 1. Rules a pin must pass (from the source, not memory)
 
-Sources: `backend/app/spreads/sealed.py`, `backend/app/artifacts/api/sealed.py`,
-`backend/app/artifacts/loading/jsdeps.py`, `frontend/.../atoms/loader/pieces.md`,
-`backend/app/cli/instructions/CHAT.md` §sealed atom.
+Sources: `backend/app/spreads/own_views.py`, `backend/app/artifacts/api/own_views.py`,
+`backend/app/artifacts/loading/jsdeps.py`, `frontend/.../parts/loader/own-views.md`,
+`backend/app/cli/instructions/CHAT.md` §own view.
 
 | Rule | What it means for a session |
 |---|---|
 | `js_deps` is a **map** `import-name: name@x.y.z/path/to/file` | A list fails validation. Exact versions only, never `^` or `latest`. |
 | Import name must match `^(@scope/)?name$` | `htm/preact` and `@floating-ui/utils/dom` are refused as keys. Use `htm-preact`, `lucide-umd` and similar. |
-| The frame gets an **import map**: name → `/api/v1/sealed/d/<pin>/<file>` | The file must be **ESM** (or a UMD you import for its side effect, see below). Every bare import inside it needs its own `js_deps` key (chart.js → `@kurkle/color`; floating-ui/dom → `@floating-ui/core`). |
-| `/sealed/d/` serves **any file in the package** | Relative imports and CSS `url()` fonts inside a package work. Extensionless relative imports (`./utils`, which dayjs's `esm/` uses) 404. |
+| The frame gets an **import map**: name → `/api/v1/own-views/d/<pin>/<file>` | The file must be **ESM** (or a UMD you import for its side effect, see below). Every bare import inside it needs its own `js_deps` key (chart.js → `@kurkle/color`; floating-ui/dom → `@floating-ui/core`). |
+| `/own-views/d/` serves **any file in the package** | Relative imports and CSS `url()` fonts inside a package work. Extensionless relative imports (`./utils`, which dayjs's `esm/` uses) 404. |
 | Tarball ≤ **64 MB** (`MAX_TARBALL_BYTES`) | `pretendard@1.3.9` is 70 MB and 404s. Use `@fontsource/pretendard` or `pretendard-std` instead. |
-| Family files ≤ 2 MB, served suffixes `.js .mjs .css .json .png .svg .jpg .webp` | Vendor nothing into the family. Libraries go in `js_deps`. Fonts must come from a pinned package, since `.woff2` is not a served family suffix. |
+| Own view files ≤ 2 MB, served suffixes `.js .mjs .css .json .png .svg .jpg .webp` | Vendor nothing into the view. Libraries go in `js_deps`. Fonts must come from a pinned package, since `.woff2` is not a served suffix. |
 | CSP: `default-src 'none'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob: <hosts>`, `connect-src <hosts or 'none'>`, `font-src 'self' data:` | No CDNs (unpkg, jsdelivr, Google Fonts) and no remote images unless `hosts` names them. Inline `<style>` is fine. Inline `<script>` and `eval` are not. |
 | `hosts: []` → runs with no approval. Naming any host → the person approves **each version** | Default to no hosts. Pass images in `data` as data URIs or captured files. |
 | `styles:` takes `name@x.y.z/file.css` list | It is loaded as `<link>` before the module. Use it for Radix colours, fonts and library CSS. |
 | First use fetches the tarball (echarts is 12 MB) | The first draw on a new machine waits seconds. ESM lucide (about 2,100 files) took 6–9 s **on every cold load**, so use the UMD build. |
-| `ctx.theme.reducedMotion` defaults to **true** in the frame bootstrap | Motion must check it. Animate only when it is false. |
-| `ctx.theme.tokens` carries the app's `--bg-* / --text-* / --border-*` (neutral, brand, success, warning, danger, info) | Copy them onto `el` (`el.style.setProperty(k, v)`) so the atom follows the user's look. Use Radix scales only as the fallback: `var(--bg-neutral-base, var(--slate-1))`. |
-| **App-window piece** (shadow root, trusted, `kind: piece`) | `hosts` does not apply there. `@font-face` inside a shadow stylesheet is unreliable in Chromium, so inherit the app font (Pretendard is already loaded) and don't pin one. Libraries that write to `document.head` (Tailwind browser, some tooltip libs) restyle the whole app: **frame only**. |
+| `ctx.look.reducedMotion` defaults to **true** in the frame bootstrap | Motion must check it. Animate only when it is false. |
+| The frame sets the worn look's `--bg-* / --text-* / --border-*` (neutral, brand, success, warning, danger, info) on `:root`; `ctx.look.tokens` holds the same | Read them with `var()` so the view follows the user's look. Use Radix scales only as the fallback: `var(--bg-neutral-base, var(--slate-1))`. |
+| **App-window own view** (shadow root, trusted, `kind: own`) | `hosts` does not apply there. `@font-face` inside a shadow stylesheet is unreliable in Chromium, so inherit the app font (Pretendard is already loaded) and don't pin one. Libraries that write to `document.head` (Tailwind browser, some tooltip libs) restyle the whole app: **frame only**. |
 
 UMD trick (verified): `import 'motion-umd'` runs the UMD wrapper with `this === undefined`,
 so it falls back to `globalThis`. Then read `globalThis.Motion`, `globalThis.lucide` or
 `globalThis.dayjs`. This makes single-file UMD builds usable when the ESM build is a tree
 of bare or extensionless imports.
 
-### Canvas preview trap
-`render(picture: true)` of a **tray-draft** sealed family shows "이 디자인이 설치되어 있지 않아요" ("this design isn't installed").
-Cause: `foundation/atoms/sealed/atom.tsx:60` reads the conversation id from the closest
-`[data-chat-id]`. The picture capture has none, so `chat=''` makes the consent call look only in the library
-and it returns 404 (`/v1/sealed-consent` → 200 with `chat=<id>`, 404 without; checked with curl).
-So a blank or "not installed" draft picture before finalize is a capture bug, not a family bug.
-Picture a draft with `interface(op=preview, piece={jar, family, atom, chat, data})` instead.
+### Outputs preview trap
+A picture of a **draft** own view drawn through the `own_view` spread can show "이 디자인이 설치되어 있지 않아요"
+("this design isn't installed"). The consent call (`/v1/own-view-consent`) finds a draft only with `chat=<id>`;
+without the conversation it looks only in the library and returns 404.
+So a blank or "not installed" draft picture before finalize is a capture bug, not a view bug.
+Picture a draft with `interface(op=preview, own_view={jar, view, entry, chat, data})` instead.
 
 ---
 
@@ -78,7 +77,7 @@ Don't use `lucide@1.76.0/dist/esm/lucide.mjs`: it loads, but makes about 2,100 r
 `lucide-static@1.76.0` has the same problem.
 Alternatives: `@tabler/icons-webfont@3.52.0/dist/tabler-icons.min.css` (styles, icon font) or
 `@phosphor-icons/web@2.1.2/src/regular/style.css` (styles). Both are untested in the frame and their fonts are woff2 from the package, so prove them first.
-Brand logos: `simple-icons@16.38.0/index.mjs` is 5 MB. Copy the single path into the family instead.
+Brand logos: `simple-icons@16.38.0/index.mjs` is 5 MB. Copy the single path into the view instead.
 
 ### UI framework (only when state is real)
 ```yaml
@@ -106,7 +105,7 @@ screenshots. Follow the `dataviz` skill for colour and marks. Avoid `apexcharts@
 template imports (`apexcharts/${module}`), and `frappe-charts`, which has had no release in years.
 
 ### Motion (no drama; default is no motion)
-Use motion only for state changes (open, reorder, refresh), 150–200 ms opacity or position changes, and skip it when `ctx.theme.reducedMotion`.
+Use motion only for state changes (open, reorder, refresh), 150–200 ms opacity or position changes, and skip it when `ctx.look.reducedMotion`.
 Count-up, confetti and hand-drawn highlights fail T5 in ordinary UI: they are proven to load, but use them only when the user asks for them.
 ```yaml
 js_deps:
@@ -180,7 +179,7 @@ not their type scale.
 
 ### Page (`config.pages`)
 - Page title in the window bar or toolbar, with no separate 24 px header block. Actions go as words on the toolbar row.
-- Spreads first for records (`find(op=spreads)`). Use a sealed atom only for what no spread draws.
+- Spreads first for records (`find(op=spreads)`). Use an own view only for what no spread draws.
 - One column of 680–760 px for reading. A grid only for peer items. Hierarchy from spacing (sections 24 px, rows 8 px) and weight, not borders.
 
 ### Dashboard
@@ -192,30 +191,30 @@ not their type scale.
 - Keyboard: ↑↓ Enter Esc. Don't show shortcut glyph strips. Put one line of words in the footer only if it is needed.
 
 ### Default look ("Toast native")
-Inherit the app font and tokens (a piece) or copy `ctx.theme.tokens` onto `el` (a frame, with `@fontsource/pretendard`
-as the font). One accent: the brand token. Radius from the host. 4 px spacing grid. 13 and 12 px only. No shadows inside
+Inherit the app font and the look's values (an app-window own view), or read the values the frame sets on `:root`
+(an isolated frame, with `@fontsource/pretendard` as the font). One accent: the brand value. Radius from the host. 4 px spacing grid. 13 and 12 px only. No shadows inside
 the window. Light and dark both checked.
 
 ---
 
 ## 5. "Choose a look": the procedure before building
 
-1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Frame (canvas
-   or sealed spread) or piece (app window). Which `kind` of window.
-2. **Look at what the user already has:** their worn look (`interface op=read`, `op=skin_values`) and
-   pages that already exist. A new piece must look like it belongs next to them.
-3. **Check the spreads library first** (`find(op=spreads)` by form). Build a sealed atom only for the part no spread covers.
+1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Frame (Outputs
+   or the `own_view` spread) or app window. Which `kind` of window.
+2. **Look at what the user already has:** their worn look (`interface op=read`, `op=look_values`) and
+   pages that already exist. A new view must look like it belongs next to them.
+3. **Check the spreads library first** (`find(op=spreads)` by format). Build an own view only for the part no spread covers.
 4. **Make a mood board of 2–3 refs** from §3. Add one more only if the user named a vibe. For each, write
    *what to borrow* in one line, for example "Raycast: list rows 34 px, muted accessories; Linear:
    low-chroma neutrals; Apple widget: one job". Then check each against the bar in SKILL.md: a reference never overrides it. Put the three lines in your plan or result so
    a reviewer can check the build against them.
-5. **Ask, or decide.** Ask with AskUserQuestion when the piece is personal or decorative
+5. **Ask, or decide.** Ask with AskUserQuestion when the view is personal or decorative
    (a desk's look, wallpaper, the app's look), when the user named a vibe that two refs read differently,
    or when there is no look signal at all. Give 2–3 options, each a ref plus a `preview`
    mockup (ASCII or a short spec), recommended first. Otherwise decide: use "Toast
    native" (§4) and say which refs you followed.
-6. **Lock the tokens before writing code:** inherited font, one accent (brand), host radius, 4 px spacing,
+6. **Lock the values before writing code:** inherited font, one accent (brand), host radius, 4 px spacing,
    13/12 px only, and dark mode. Then write the pins from §2.
-7. **Build, then see it.** Picture it light and dark with `interface(op=preview, piece=..., look=...)` for pieces
+7. **Build, then see it.** Picture it light and dark with `interface(op=preview, own_view=..., look=...)` for own views
    and `interface(op=preview, windows=[id], full=true)` for the page on the desk. Compare against the mood board lines and the §4 surface
    checklist before showing the user (the look loop).

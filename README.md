@@ -1,12 +1,12 @@
 # Toast Skills
 
 Skills for agents building with [Toast](https://postlabs.io): desks, pages,
-pop-outs and mini apps that come out right the first time.
+pop-outs and your own views that come out right the first time.
 
 | Skill | What it does |
 |---|---|
 | `toast-desk` | Build or change a desk from one plain request: its pages, the views on each, the feeds that fill them, where each page sits and the desk's look. |
-| `toast-custom-ui` | Design for anything a person looks at in Toast: pages, dashboards, desk pages, sealed drawings and looks. Decide the layout, pick a finished picture to beat, build with real data, then picture the real surface and critique it against that picture until it holds up. |
+| `toast-custom-ui` | Design for anything a person looks at in Toast: pages, dashboards, desk pages, Outputs sections, own views and looks. Decide the layout, pick a finished picture to beat, build with real data, then picture the real surface and critique it against that picture until it holds up. |
 
 ## Install
 
@@ -54,9 +54,9 @@ The skill needs only a running Toast backend: no source checkout, no app window 
 plugin.json              the one source; edit this
 skills/toast-custom-ui/
   SKILL.md               the bar, the method, the generated defaults to catch
-  reference/             page, sealed drawings, layout reasoning, capture, outside libraries, looks
+  reference/             page, own views, layout reasoning, capture, outside libraries, looks
   examples/gallery/      finished pages: picture, layout note, page patch and data
-  examples/looks/        look packages
+  examples/looks/        looks (plain data)
   scripts/               shot-check.py, ui-lint.py
 skills/toast-desk/
   SKILL.md               a desk from one request: pages, views, feeds, places, look

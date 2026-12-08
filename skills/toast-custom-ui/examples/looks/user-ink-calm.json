@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "id": "user-ink-calm",
   "name": "Ink calm",
   "seeds": {
@@ -16,7 +15,7 @@
       ]
     }
   },
-  "tokens": {
+  "values": {
     "--radius-card": "10px",
     "--radius-control": "6px"
   },

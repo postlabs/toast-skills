@@ -1,6 +1,6 @@
 ---
 name: toast-custom-ui
-description: Design and build something a person will look at in Toast — a page, a dashboard, a page on a desk, a pop-out, a mini app, a sealed atom or window — or change the app's look (colours, type, corners, pictures, motion, redrawn parts). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (interface pages, windows, pieces, spreads, sealed atoms, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
+description: Design and build something a person will look at in Toast — a page, a dashboard, a page on a desk, a pop-out, an Outputs section, an own view or a window — or change the app's look (colours, type, corners, pictures, motion). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (pages, desk windows, Outputs sections, spreads, own views, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
 ---
 
 # Design in Toast
@@ -18,7 +18,7 @@ Hold every surface to this. It is stated as what to do; the generated defaults b
    accent. Everything else is quieter.
 2. **The headline states the finding.** A section or page opens with what the content says ("84만 원 썼어요,
    지난달보다 12만 원 적어요"), not with what it is ("지출 요약").
-3. **One surface per thing.** A page block is already titled and laid on one sheet; content that is its own cards
+3. **One surface per thing.** A page view is already titled and laid on one sheet; content that is its own cards
    or band takes `surface: none`. Never a card inside a card, never sheets of equal weight for unequal things.
 4. **Colour means something.** Brand on the lead. Warning or danger only where something is wrong or waiting on
    the person. Everything else neutral. A colour on every row, bar or chip says nothing.
@@ -64,9 +64,9 @@ Write the layout note in your plan; it goes to the person with the picture.
 
 ```
 Comes here to:   1. <question>   2. <question>   3. <question>
-Leads:           <block>, because <it is what they act on / the top question>
+Leads:           <view>, because <it is what they act on / the top question>
 Together:        <A with B, because A summarises B> ...
-Sizes:           <block>: <width>, <height>, because <its content>
+Sizes:           <view>: <width>, <height>, because <its content>
 Craft:           <the one place the care goes, in this subject's terms>
 Cut:             <what was available but answers no question>
 ```
@@ -79,8 +79,8 @@ decision yet. `reference/layout.md` has the reasoning on more cases.
 Before building, find a finished surface to hold yours against:
 - the person's own reference, if they gave one: it outranks everything here;
 - `examples/gallery/` — finished Toast pages with the note that made them; open the pictures;
-- the closest shipped spreads, searched by form (`find(op=spreads, query=<form in the person's words>)`, one search
-  per block of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the closest with your
+- the closest shipped spreads, searched by format (`find(op=spreads, query=<format in the person's words>)`, one search
+  per view of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the closest with your
   data before deciding; a spread you have not seen drawn is a guess. When none comes close, your own drawing is
   the picture to build (step 4).
 
@@ -94,12 +94,12 @@ wrapping title. Get the frame right before the content. The details for each kin
 |---|---|
 | A page, a dashboard, a list someone works through | `reference/page.md` |
 | A desk: its pages, places, feeds and look | `../toast-desk/SKILL.md` |
-| A drawing no spread makes: a sealed atom or piece, outside libraries | `reference/sealed.md` |
-| The app's look: colours, type, pictures, motion, redrawn parts | `reference/looks.md` |
+| A drawing no spread makes: an own view | `reference/own-views.md` |
+| The app's look: colours, type, pictures, motion | `reference/looks.md` |
 | How to picture each surface | `reference/capture.md` |
 
 Use a spread where it already draws the design well. Where none does, write your own drawing for that part and
-say why in one line. Never a second token system,
+say why in one line. Never a second value system,
 engine or hand-made mockup.
 
 ### 5. Look, critique, refine
@@ -109,7 +109,7 @@ put your picture beside the picture you are beating and answer, in writing, from
 1. What does the eye land on first? Is it the lead from the note?
 2. Can you say in one line what each section is for? Does each look like a group?
 3. Is the accent on the lead alone? Is any colour there that the content did not ask for?
-4. Does each block's size match what it holds? Any box too big for one line, any empty half?
+4. Does each view's size match what it holds? Any box too big for one line, any empty half?
 5. Do edges line up: text starts, number columns, gaps between sections?
 6. Is anything cut, wrapped badly or overlapping: long names, counts, chips beside titles?
 7. Is any generated default left that nobody chose?
@@ -128,8 +128,8 @@ No option cards for taste: they say when they accept. Say what you did not see (
 you could not reach). One result, not your drafts; list the rounds in a line each.
 
 ## Looks in short
-A look is how the whole app reads: values (colour, type, spacing, corners), images, motion, and optionally redrawn
-parts, as one package. Start from a shipped look and fill as few layers as the ask needs. A look changes existing surfaces: establish its scope, show a concrete preview, follow the live approval requirements and retain a way back. Do not repeatedly ask for authorization already given for the same scope. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
+A look is how the whole app reads: values (colour, type, spacing, corners), images and motion, as plain data. A part
+redrawn from code is an own view or a whole frontend, never part of a look. Start from a shipped look and fill as few layers as the ask needs. A look changes existing surfaces: establish its scope, show a concrete preview, follow the live approval requirements and retain a way back. Do not repeatedly ask for authorization already given for the same scope. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
 
 ## Before you say done
 - The layout note exists and the picture matches it.

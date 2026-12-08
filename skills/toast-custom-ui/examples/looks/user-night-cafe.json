@@ -1,5 +1,4 @@
 {
-  "version": 2,
   "id": "user-night-cafe",
   "name": "밤 카페",
   "seeds": {
@@ -16,7 +15,7 @@
       ]
     }
   },
-  "tokens": {
+  "values": {
     "--neutral-50": "#f6ede4",
     "--neutral-100": "#d6cbc0",
     "--neutral-200": "#b9ada2",

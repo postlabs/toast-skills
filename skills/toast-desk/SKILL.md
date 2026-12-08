@@ -13,20 +13,18 @@ Toast's HTTP API, read its source, or search the disk for its files; if a tool c
 ## Words
 
 Say **desk**, **page** and **view** to the person. A view is one part of a page: a list, a chart, a form, a note.
-The tools' fields use other names: a view is a `block`, a library layout is a `spread`, where a page sits is a
-`window`. Use those names only inside tool calls.
+The tools' fields use the same `views`; a library layout is a `spread` and where a page sits is a `window`. Use
+those two names only inside tool calls.
 
 ## What a desk is in the configuration
 
 `interface(op=read)` returns the configuration and its `revision`:
 
-- `pages`: every page by path, `/pages/<name>` (lowercase, one segment). A page has `title`, `icon` and `blocks`
-  (its views, top to bottom).
+- `pages`: every page by path, `/pages/<name>` (lowercase, one segment). A page has `title`, `icon` and `views`
+  (top to bottom).
 - `desks`: every desk the person has, by id (lowercase, dashes): `{title, pages: [paths], windows, look}`. A page
-  sits on one desk.
-- `desk`: the id of the desk that is on screen, or absent when the person has none yet.
-- `windows`: where each page of the desk that is on sits. A desk that is not on keeps its places in its own
-  `windows`.
+  sits on one desk, and each desk keeps where its pages sit in its own `windows`.
+- `desk`: the id of the desk that is on, whose windows are on screen; absent when the person has none yet.
 - `desktop.displays`: the screens and their work areas, for sizes.
 
 ## Build it in this order
@@ -37,7 +35,7 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
    page decide in one line: what the person comes to it for, which view leads, its size. "A desk with my mail, the
    weather and notes" is three pages: mail, weather, notes.
 3. **Data for each view.** Live data is a dough: `find(op=doughs, query=<what it reads>)`, then
-   `find(op=spec, uid=<uid>)` for its inputs and output. Run it once with `bake(op=run)` to see real rows and the
+   `find(op=spec, ids=[<uid>])` for its inputs and output. Run it once with `bake(op=run)` to see real rows and the
    field names. "My mail", "my calendar" and the like take the dough that reads every account the person connects,
    so no account or service is chosen: never ask which one. A dough that needs a sign-in the person has not given
    yet still goes on the page: say which sign-in it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
@@ -45,7 +43,7 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
 4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
    library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. A library
    layout follows the desk's look on its own, so try one first. Where the closest one drops, clips or flattens what
-   the view needs, draw it from code instead (a sealed view, toast-custom-ui).
+   the view needs, draw it from code instead (an own view, toast-custom-ui).
 5. **Write it in one apply** (shape below): `interface(op=validate)` first with the same patch, fix what it
    refuses, then `interface(op=apply)`. A request to build something new is the go: build it without asking.
    When the read had no `desk`, follow with `interface(op=switch_desk, desk=<id>, revision=<new revision>)` so this
@@ -64,11 +62,11 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
   "revision": 12,
   "patch": {
     "pages": {
-      "/pages/mail": {"title": "Mail", "icon": "inbox", "blocks": [
+      "/pages/mail": {"title": "Mail", "icon": "inbox", "views": [
         {"id": "inbox", "kind": "spread", "title": "Inbox",
          "layout": [{"spread": "<layout uid>", "slots": {"items": "result.messages"}}],
          "source": {"feed": {"dough": "<dough uid>", "inputs": {}, "refresh": {"every_minutes": 15}}}}]},
-      "/pages/notes": {"title": "Notes", "icon": "file", "blocks": [
+      "/pages/notes": {"title": "Notes", "icon": "file", "views": [
         {"id": "notes", "kind": "spread", "title": "Notes",
          "layout": [{"spread": "<layout uid>", "slots": {"items": "keep"}}],
          "keep": {"as": "list", "key": "id"}}]}
@@ -88,7 +86,7 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
 - Changing the desk that is on: send the edited pages, and place a page with `add_windows` (`remove_windows` takes
   one away). `put_desks` on the desk that is on replaces its page list, so send all of it.
 - Each sent page replaces the saved page whole; a view the saved page has and the sent page lacks must be named in
-  `remove_blocks`.
+  `remove_views`.
 
 ## What a page on the desk holds
 
@@ -98,7 +96,7 @@ The tools' fields use other names: a view is a `block`, a library layout is a `s
   judgment is needed (summarise, interpret, write), an agent. Showing saved data, refreshing and arithmetic need
   no agent.
 - No box inside the page's own card, no grip strips or menu dots. A layout meant for a full page that draws its own
-  border or is too large for a small page is the case for a sealed piece.
+  border or is too large for a small page is the case for an own view.
 - Restyling keeps what the person already approved: their right-click menus, refresh and kept rows.
 
 ## Feeds
@@ -114,7 +112,7 @@ chose in the answer, and the person changes it later.
 ## Notes and other kept rows
 
 A view with `keep: {as: "list", key: "id"}` and no feed holds the person's own rows. Fill or edit them with
-`interface(op=keep, page=<path>, block=<id>, action=put, rows=[...])`. `keep: {as: "series"}` on a fed view keeps
+`interface(op=keep, page=<path>, view=<id>, action=put, rows=[...])`. `keep: {as: "series"}` on a fed view keeps
 a history of every run.
 
 ## Where a page sits
@@ -130,12 +128,17 @@ Each place is `{id, page, kind, place}`:
 
 ## The desk's look
 
-The desk wears one look, separate from the app's colours. Give the new desk a look in `put_desks.<id>.look`: a
-whole look package (`version`, `id`, `name`, `tokens`, optional `wallpaper`). Its exact fields and token names are in
-`interface(op=schema, sections=["theme_v2"])`; start from an installed look (`interface(op=themes)`) and change its
-values. `wallpaper` is the Windows background while the desk is on: a picture embedded as `data:image/...`, or a
-Windows stock picture by name (`windows:<folder>/<file>`). Leave `look` out for the stock look. Never change the
-app's own look (`patch.look`, `patch.theme`) for a desk.
+The desk wears one look, separate from the app's own. A look is plain data: `id` (`user-...`), `name`, `base`,
+`values`, and for a desk optional `wallpaper` and `taskbar`. Give the new desk a look by its id in
+`put_desks.<id>.look` and put the look itself in the same apply's `looks: [look]`, so it installs with the desk.
+Value names are in `interface(op=schema, sections=["look_contract"])`; start from an installed look
+(`interface(op=looks)`, `read_look`) and change its values. A value the app cannot read is left out, and values that
+do not read on their ground are not worn: the answer's `unworn` says why.
+`wallpaper` is the Windows background while the desk is on: a picture embedded as `data:image/...`, or a Windows
+stock picture by name (`windows:<folder>/<file>`). `taskbar` is `{accent: "#rrggbb", on_taskbar?, see_through?,
+auto_hide?, icons?: center|left, mode?: light|dark}`; each field left out keeps the person's own, and Windows gets
+theirs back when the desk goes off. Leave `look` out for the stock look. Never change the app's own look
+(`patch.look`) for a desk.
 
 ## Seeing it on screen
 

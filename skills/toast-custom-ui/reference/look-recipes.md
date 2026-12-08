@@ -1,31 +1,31 @@
 # Look recipes
 
-Read the live interface guide and relevant schema sections before authoring. Discover installed looks and skin contracts rather than assuming a fixed catalogue. Examples under `examples/looks` illustrate token choices, not current validation evidence.
+Read the live interface guide and relevant schema sections before authoring. Discover installed looks (`interface(op=looks)`) and the look contract rather than assuming a fixed catalogue. Examples under `examples/looks` illustrate value choices, not current validation evidence.
 
 ## Choose the layers
 
-Start from the current look or an installed one that fits. Use values for palette, typography, spacing and geometry; images for artwork and frames; named motion for supported transitions; and code where those layers cannot express the intended structure or behavior. Judge by the desired result, not keywords. For a whole desk also read [Desks](../../toast-desk/SKILL.md).
+Start from the current look or an installed one that fits. Use values for palette, typography, spacing and geometry; images for artwork and frames; named motion for supported transitions. A look is data only: where those layers cannot express the intended structure or behavior, draw an own view or, for the whole window, a `frontend` package. Judge by the desired result, not keywords. For a whole desk also read [Desks](../../toast-desk/SKILL.md).
 
 ## Install and revise
 
 | Intent | Current operation |
 |---|---|
 | Wear an installed look | Read revision, validate, then `interface(op=apply, look=<id>, revision=...)`. Do not combine `look` with separate layer selections. |
-| Install a data look | `interface(op=install_look, theme=<version-2-package>, wear=true)`; `wear=false` stages it. |
-| Install a code look | Read skin guide/contract, fork and build source, then `interface(op=install_look, source=<folder>, wear=true)` or the documented skin install workflow. Exact-code native approval may be required. |
-| Revise an existing look | `read_theme`, then `update_theme` with `theme_revision` and supported layer patches. Reuse the existing id. |
-| Combine layout and theme changes | Use the live `apply`/`validate` contract with `themes`, `patch`, revision and user checkpoints. |
-| Save/restore configuration | Named presets and export/check/import bundle operations. Read undo scope; chat restore, profile undo, theme undo and skin rollback have different scopes. |
+| Install a look | `interface(op=install_look, look=<look>)` installs and wears it in one revision; `wear=false` only saves it. |
+| Redraw the whole window in code | `frontend(op=starter)`, edit, `frontend(op=build)` until clean, then `frontend(op=install)`. It replaces the stock UI as a whole, needs exact-code native approval and is asked first. |
+| Revise an existing look | `read_look` (`summary=true`), then `update_look` with `look_id`, `look_revision` and `look_patch`. Reuse the existing id. |
+| Combine layout and look changes | One `apply`/`validate` with `patch: {look: <id>}` and `looks: [look]` (`look_revisions` for an installed one), revision and user checkpoints. |
+| Save/restore configuration | Named presets and export/check/import bundle operations. Read undo scope; chat restore, profile undo, look undo (`undo_look`) and frontend rollback have different scopes. |
 
-Read `theme_v2`, `theme_package`, `skin_images` and the skin component contracts for exact names and constraints. Never invent a token, image slot or operation argument. A few tokens can inherit from the worn look; inspect all related accents and text for unintended leftovers. Validate font loading and contrast on actual backgrounds.
+Read the schema sections `look`, `look_contract` and `look_images` for exact names and constraints. Never invent a value, image slot or operation argument. A part the app cannot read is left out, and legibility is checked when the look is worn, not when it is saved: values or framed text that do not read are not worn, and the answer's `unworn` says why. A few values can inherit from the worn look; inspect all related accents and text for unintended leftovers. Validate font loading and contrast on actual backgrounds.
 
 Interface image slots require the image representation admitted by the schema, commonly embedded data URLs. A filesystem path belongs to the desktop picture operation, not an image slot requiring an embedded image. Keep original assets with the package. Use file/bundle arguments only where that operation documents them.
 
 ## Code and motion
 
-Inspect what a skin fork actually copied; retain only intended replacements and their requirements. Do not rely on fixed component counts. Only registered component names can be replaced. Preserve host callbacks, children, docks and keyboard access. One authored code skin is active at a time; page-scoped values do not imply page-scoped code.
+A look carries no code. Code that draws one part is an own view ([own views](own-views.md)); code that replaces the whole app window is a `frontend` package, which starts from blank, not from the stock UI. One frontend is selected at a time, and page-scoped values do not imply page-scoped code.
 
-Named theme motion covers only its declared targets. New character or task interactions belong in the component owning that state. Keep transitions brief; ambient motion may fulfill the requested theme but must be quiet and pausable. Activity indicators follow real work. Reduced motion removes nonessential movement in authored components too.
+A look's named motion covers only its declared targets. New character or task interactions belong in the component owning that state. Keep transitions brief; ambient motion may fulfill the requested look but must be quiet and pausable. Activity indicators follow real work. Reduced motion removes nonessential movement in authored components too.
 
 ## Preview and apply
 
@@ -35,6 +35,6 @@ After applying, inspect the actual affected windows and interactions. If saving 
 
 ## Desktop packaging
 
-Pages own blocks, feeds and actions. Read dough/spread contracts and bind from the whole output; use incremental navigation/window edits for individual changes. Picture wallpaper uses `desktop(op=change, background=...)` after reading desktop state. Live wallpaper uses an interface wallpaper window. Taskbar appearance is a separate OS change, not a theme token.
+Pages own views, feeds and actions. Read dough/spread contracts and bind from the whole output; use incremental navigation/window edits for individual changes. Picture wallpaper uses `desktop(op=change, background=...)` after reading desktop state. Live wallpaper uses an interface wallpaper window. A desk's taskbar and wallpaper are fields of the desk's look, worn while the desk is on.
 
 Save a preset and check the exported bundle's dependencies and receiving-user bindings. Include assets and required code versions. Verify restoration rather than treating a copied asset or backup as a working importer. Shared packages carry no credentials or personal data. Read current undo scope and preserve a separate undo path for OS settings.
