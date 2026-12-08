@@ -81,8 +81,8 @@ Before building, find a finished surface to hold yours against:
 - `examples/gallery/` — finished Toast pages with the note that made them; open the pictures;
 - the closest shipped spreads, searched by format (`find(op=spreads, query=<format in the person's words>)`, one search
   per view of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the closest with your
-  data before deciding; a spread you have not seen drawn is a guess. When none comes close, your own drawing is
-  the picture to build (step 4).
+  data before deciding; a spread you have not seen drawn is a guess. For a view that is designed, branded or not a
+  standard data shape, your own view is the picture to build (step 4).
 
 Name the picture you are beating in your plan. A spread the person has praised is kept, not redrawn.
 
@@ -94,12 +94,13 @@ wrapping title. Get the frame right before the content. The details for each kin
 |---|---|
 | A page, a dashboard, a list someone works through | `reference/page.md` |
 | A desk: its pages, places, feeds and look | `../toast-desk/SKILL.md` |
-| A drawing no spread makes: an own view | `reference/own-views.md` |
+| Something designed, branded or not a standard data shape: an own view | `reference/own-views.md` |
 | The app's look: colours, type, pictures, motion | `reference/looks.md` |
 | How to picture each surface | `reference/capture.md` |
 
-Use a spread where it already draws the design well. Where none does, write your own drawing for that part and
-say why in one line. Never a second value system,
+Pick the drawing by the content; neither is the default. A library spread draws the standard data shapes well (a
+table, rows or a list, a comparison table, metrics, a ranked list, a timeline) and follows the worn look with nothing
+to write. An own view fits anything designed, branded or not one of those shapes. Never a second value system,
 engine or hand-made mockup.
 
 ### 5. Look, critique, refine

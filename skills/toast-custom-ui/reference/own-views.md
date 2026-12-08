@@ -1,8 +1,9 @@
-# Drawings no spread makes: own views
+# Own views
 
-Write your own view wherever no spread or composition draws the part well. It is a normal path, held to the
-same standard as a spread. It must look like it belongs next to the
-app's own surfaces: the look's values, the look's font, two type sizes.
+Pick the drawing by the content; neither is the default. A library spread draws the standard data shapes well (a
+table, rows or a list, a comparison table, metrics, a ranked list, a timeline). An own view fits anything designed,
+branded or not one of those shapes. It must look like it belongs next to the app's own surfaces: the look's values,
+the look's font, two type sizes.
 
 ## What an own view is
 - Files: `views/<view>/view.yaml` (`entries`, exact `js_deps`, dependency `styles`, `hosts`) and `views/<view>/view.js`,
@@ -11,13 +12,10 @@ app's own surfaces: the look's values, the look's font, two type sizes.
 - In Outputs, draw it with `render(own_view={code, name?, entry?, title?, js_deps?, styles?, hosts?})`. Resend the
   same `name` to revise it; each draw is kept as a version.
 
-## Which kind
-- A `kind: own` page view (`jar`, `view`, `entry`) runs in the app window. It shows a placeholder until the person
-  approves that exact code, so you cannot see it live before they do. Use it only when the drawing needs the app
-  (a `navigate` or `refresh` action), and say in the first line of the result that approval is needed. Meanwhile
-  picture it with `interface(op=preview, own_view={jar, view, entry, data, width})`.
-- Otherwise draw it through the `own_view` spread (`postlab.sp-8a0c3270532b4db68ece64c763b209c7`, slots `jar`,
-  `view`, `entry`) in a `kind: spread` view. That is an isolated frame; with `hosts: []` it runs without approval.
+## Where it goes
+- On a page, it is a `kind: own` view (`jar`, `view`, `entry`, optional `version`). Code that needs the person's
+  approval shows a placeholder until they give it, so you cannot see it live before they do: say so in the first
+  line of the result, and meanwhile picture it with `interface(op=preview, own_view={jar, view, entry, data, width})`.
 - An own view still in your work folder is a draft: its view needs `chat: <your chat id>` to find it, and the page
   lives only as long as that chat until the view is published (`author(op=finalize, ids=[...])`). Say so in the
   result.

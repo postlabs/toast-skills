@@ -75,9 +75,9 @@ Before binding one, read its contract (`find(op=spreads, uid=...)`): slots name 
 
 ## Composing your own spread
 
-When no spread fits a section, compose one from library parts (`render` spec `define: {name, slots, knobs?,
-render}`, starting from a fitting spread's render tree); when they cannot reach the design either, draw it as an
-own view (`own-views.md`). The parts: `stack`, `grid`, `cluster`, `repeat`, `when`, `text` (with a `role` and an
+A standard data shape that no shipped spread lays out quite right can be composed from library parts (`render` spec
+`define: {name, slots, knobs?, render}`, starting from a fitting spread's render tree). A section that is designed,
+branded or not one of the standard shapes is an own view (`own-views.md`); neither is the default. The parts: `stack`, `grid`, `cluster`, `repeat`, `when`, `text` (with a `role` and an
 optional `tone`), and small parts (`card`, `iconBox`, `progress`, `divider`, `badge`, `avatar`, `statusText`).
 `find(op=parts)` lists every part; `find(op=parts, names=[<name>])` reads its props and what spreads bind to them.
 Prefer props spreads already use.

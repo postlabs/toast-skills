@@ -33,13 +33,6 @@ so it falls back to `globalThis`. Then read `globalThis.Motion`, `globalThis.luc
 `globalThis.dayjs`. This makes single-file UMD builds usable when the ESM build is a tree
 of bare or extensionless imports.
 
-### Outputs preview trap
-A picture of a **draft** own view drawn through the `own_view` spread can show "이 디자인이 설치되어 있지 않아요"
-("this design isn't installed"). The consent call (`/v1/own-view-consent`) finds a draft only with `chat=<id>`;
-without the conversation it looks only in the library and returns 404.
-So a blank or "not installed" draft picture before finalize is a capture bug, not a view bug.
-Picture a draft with `interface(op=preview, own_view={jar, view, entry, chat, data})` instead.
-
 ---
 
 ## 2. Vetted libraries with pin lines
@@ -179,7 +172,7 @@ not their type scale.
 
 ### Page (`config.pages`)
 - Page title in the window bar or toolbar, with no separate 24 px header block. Actions go as words on the toolbar row.
-- Spreads first for records (`find(op=spreads)`). Use an own view only for what no spread draws.
+- A library spread for a standard data shape (table, rows or list, comparison table, metrics, ranked, timeline), your own view for anything designed, branded or not one of those shapes. Neither is the default.
 - One column of 680–760 px for reading. A grid only for peer items. Hierarchy from spacing (sections 24 px, rows 8 px) and weight, not borders.
 
 ### Dashboard
@@ -199,20 +192,18 @@ the window. Light and dark both checked.
 
 ## 5. "Choose a look": the procedure before building
 
-1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Frame (Outputs
-   or the `own_view` spread) or app window. Which `kind` of window.
+1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Outputs section or a
+   page view (`kind: own`). Which `kind` of window.
 2. **Look at what the user already has:** their worn look (`interface op=read`, `op=look_values`) and
    pages that already exist. A new view must look like it belongs next to them.
-3. **Check the spreads library first** (`find(op=spreads)` by format). Build an own view only for the part no spread covers.
+3. **Choose spread or own view by the content:** a library spread for a standard data shape (table, rows or list, comparison table, metrics, ranked, timeline), your own view for anything designed, branded or not one of those shapes. Neither is the default. Search `find(op=spreads)` by format for the standard shapes.
 4. **Make a mood board of 2–3 refs** from §3. Add one more only if the user named a vibe. For each, write
    *what to borrow* in one line, for example "Raycast: list rows 34 px, muted accessories; Linear:
    low-chroma neutrals; Apple widget: one job". Then check each against the bar in SKILL.md: a reference never overrides it. Put the three lines in your plan or result so
    a reviewer can check the build against them.
-5. **Ask, or decide.** Ask with AskUserQuestion when the view is personal or decorative
-   (a desk's look, wallpaper, the app's look), when the user named a vibe that two refs read differently,
-   or when there is no look signal at all. Give 2–3 options, each a ref plus a `preview`
-   mockup (ASCII or a short spec), recommended first. Otherwise decide: use "Toast
-   native" (§4) and say which refs you followed.
+5. **Decide, then show.** Pick the refs yourself: the user's named vibe and their worn look first, else "Toast
+   native" (§4). Name the refs you followed. Ask only for a missing source or approval, never a menu of looks: build
+   it, show the picture, and the person says in plain words whether they accept it (SKILL.md step 6).
 6. **Lock the values before writing code:** inherited font, one accent (brand), host radius, 4 px spacing,
    13/12 px only, and dark mode. Then write the pins from §2.
 7. **Build, then see it.** Picture it light and dark with `interface(op=preview, own_view=..., look=...)` for own views

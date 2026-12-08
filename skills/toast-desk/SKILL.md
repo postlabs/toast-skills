@@ -41,9 +41,11 @@ those two names only inside tool calls.
    yet still goes on the page: say which sign-in it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
    (`keep`, below). When no dough fits, write one with the dough-authoring skill; never point a view at a URL.
 4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
-   library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. A library
-   layout follows the desk's look on its own, so try one first. Where the closest one drops, clips or flattens what
-   the view needs, draw it from code instead (an own view, toast-custom-ui).
+   library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. Pick by the
+   content; neither is the default. A view is a library spread when it is a standard data shape (a table, rows or a
+   list, a comparison table, metrics, a ranked list, a timeline): it follows the desk's look with nothing to write.
+   It is an own view (`kind: own`, toast-custom-ui) when the page is designed (a branded card, a scene, a custom
+   widget) or the data is not one of those shapes.
 5. **Write it in one apply** (shape below): `interface(op=validate)` first with the same patch, fix what it
    refuses, then `interface(op=apply)`. A request to build something new is the go: build it without asking.
    When the read had no `desk`, follow with `interface(op=switch_desk, desk=<id>, revision=<new revision>)` so this
