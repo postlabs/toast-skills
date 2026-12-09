@@ -6,19 +6,19 @@
  "latest": [
   {
    "title": "겨울 패딩",
-   "image": "https://images.unsplash.com/photo-1544022613-e87ca75a784a?w=400&q=80",
+   "image": "padding",
    "meta": "무신사 · 11/19",
    "value": "21.9만"
   },
   {
    "title": "주말 장보기",
-   "image": "https://images.unsplash.com/photo-1542838132-92c53300491e?w=400&q=80",
+   "image": "groceries",
    "meta": "이마트 · 11/16",
    "value": "8.7만"
   },
   {
    "title": "원두 1kg",
-   "image": "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=400&q=80",
+   "image": "beans",
    "meta": "프릳츠 · 11/14",
    "value": "3.2만"
   }
