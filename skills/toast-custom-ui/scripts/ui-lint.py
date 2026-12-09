@@ -1,6 +1,6 @@
-"""ui-lint: check an own view or page source against the bar in SKILL.md.
+"""ui-lint: check a view or page source against the bar in SKILL.md.
 
-    python ui-lint.py <view.js | folder> [--json]
+    python ui-lint.py <view.tsx | folder> [--json]
 
 Finds what code can show before any picture is taken. Each finding has a rule (T1-T7 =
 type, colour and surface rules, R* = critique checks), a severity (major | minor | info), a line and

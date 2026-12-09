@@ -1,128 +1,33 @@
-# Outside libraries and references for desk pages, app pages and own views
+# Outside libraries and references for desk pages, app pages and views
 
-**Bottom line.** Every library below was loaded inside a real own-view frame (18 of 18 pins load, light and dark).
-The pin lines in §2 can be copied as they are. Use a pinned icon set and font instead of hand-drawn SVG icons and
-system-ui text.
-
----
-
-## 1. Rules a pin must pass (from the source, not memory)
-
-Sources: `backend/app/spreads/own_views.py`, `backend/app/artifacts/api/own_views.py`,
-`backend/app/artifacts/loading/jsdeps.py`, `frontend/.../parts/loader/own-views.md`,
-`backend/app/cli/instructions/CHAT.md` §own view.
-
-| Rule | What it means for a session |
-|---|---|
-| `js_deps` is a **map** `import-name: name@x.y.z/path/to/file` | A list fails validation. Exact versions only, never `^` or `latest`. |
-| Import name must match `^(@scope/)?name$` | `htm/preact` and `@floating-ui/utils/dom` are refused as keys. Use `htm-preact`, `lucide-umd` and similar. |
-| The frame gets an **import map**: name → `/api/v1/own-views/d/<pin>/<file>` | The file must be **ESM** (or a UMD you import for its side effect, see below). Every bare import inside it needs its own `js_deps` key (chart.js → `@kurkle/color`; floating-ui/dom → `@floating-ui/core`). |
-| `/own-views/d/` serves **any file in the package** | Relative imports and CSS `url()` fonts inside a package work. Extensionless relative imports (`./utils`, which dayjs's `esm/` uses) 404. |
-| Tarball ≤ **64 MB** (`MAX_TARBALL_BYTES`) | `pretendard@1.3.9` is 70 MB and 404s. Use `@fontsource/pretendard` or `pretendard-std` instead. |
-| Own view files ≤ 2 MB, served suffixes `.js .mjs .css .json .png .svg .jpg .webp` | Vendor nothing into the view. Libraries go in `js_deps`. Fonts must come from a pinned package, since `.woff2` is not a served suffix. |
-| CSP: `default-src 'none'`, `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, `img-src 'self' data: blob: <hosts>`, `connect-src <hosts or 'none'>`, `font-src 'self' data:` | No CDNs (unpkg, jsdelivr, Google Fonts) and no remote images unless `hosts` names them. Inline `<style>` is fine. Inline `<script>` and `eval` are not. |
-| `hosts: []` → runs with no approval. Naming any host → the person approves **each version** | Default to no hosts. Pass images in `data` as data URIs or captured files. |
-| `styles:` takes `name@x.y.z/file.css` list | It is loaded as `<link>` before the module. Use it for Radix colours, fonts and library CSS. |
-| First use fetches the tarball (echarts is 12 MB) | The first draw on a new machine waits seconds. ESM lucide (about 2,100 files) took 6–9 s **on every cold load**, so use the UMD build. |
-| `ctx.look.reducedMotion` defaults to **true** in the frame bootstrap | Motion must check it. Animate only when it is false. |
-| The frame sets the worn look's `--bg-* / --text-* / --border-*` (neutral, brand, success, warning, danger, info) on `:root`; `ctx.look.tokens` holds the same | Read them with `var()` so the view follows the user's look. Use Radix scales only as the fallback: `var(--bg-neutral-base, var(--slate-1))`. |
-| **App-window own view** (shadow root, trusted, `kind: own`) | `hosts` does not apply there. `@font-face` inside a shadow stylesheet is unreliable in Chromium, so inherit the app font (Pretendard is already loaded) and don't pin one. Libraries that write to `document.head` (Tailwind browser, some tooltip libs) restyle the whole app: **frame only**. |
-
-UMD trick (verified): `import 'motion-umd'` runs the UMD wrapper with `this === undefined`,
-so it falls back to `globalThis`. Then read `globalThis.Motion`, `globalThis.lucide` or
-`globalThis.dayjs`. This makes single-file UMD builds usable when the ESM build is a tree
-of bare or extensionless imports.
+A view is built with React and `@toast/view`, whose components already wear the person's skin. Reach for an
+outside library only for what those components do not draw: a chart kind they lack, drag reorder, markdown.
 
 ---
 
-## 2. Vetted libraries with pin lines
+## 1. What a view may load
 
-All loaded in the probe frame, checked against npm `latest` on 2026-11-19.
-Load times are for a warm load. Paste a line under `js_deps:` or `styles:` as shown.
+- Imports: `react`, `react/jsx-runtime`, `react-dom`, `react-dom/client`, `react-i18next`, `@toast/view`,
+  another view as `@toast/views/<id>`, files in its own folder, and packages placed in its folder's
+  `node_modules/`. The build bundles them; nothing loads from a CDN.
+- Pictures and fonts are files in the folder, imported (`import cover from './art/cover.webp'`), never a remote URL.
+- The view reaches no network unless `guide.md`'s front matter names the hosts (`hosts: [api.example.com]`), and
+  each version that names one waits for the person's approval. Hand it data instead.
+- A view you write cannot call the app's actions: `action` and `watch` reject with code `unknown`. Only the desk
+  items Toast ships can call them.
 
-### Look: colour, type, base CSS
-```yaml
-styles:
-  - "@radix-ui/colors@3.0.0/slate.css"          # 12-step neutral; also mauve/sage/olive/sand
-  - "@radix-ui/colors@3.0.0/slate-dark.css"     # active under .dark / .dark-theme on <html>
-  - "@radix-ui/colors@3.0.0/blue.css"           # one accent scale; pick 1 (blue, violet, grass, amber, tomato…)
-  - "@radix-ui/colors@3.0.0/blue-dark.css"
-  - "@fontsource/pretendard@5.3.0/400.css"      # family 'Pretendard', Hangul OK (frame only)
-  - "@fontsource/pretendard@5.3.0/700.css"
-  - "pretendard-std@1.3.9/dist/web/variable/pretendardvariable-std-dynamic-subset.css"  # 'Pretendard Std Variable', all weights
-  - "@fontsource-variable/inter@5.3.0/wght.css"             # Latin-only UI alt
-  - "@fontsource-variable/jetbrains-mono@5.3.0/index.css"   # code / figures
-```
-- **shadcn look without React:** `basecoat-css@1.1.0/dist/basecoat.cdn.min.css` (231 KB, shadcn
-  tokens and classes in plain CSS). Copy shadcn's *values* (radius 0.5–0.75rem, 1px `--border`,
-  muted foreground and ring) more than the whole sheet. In a frame, 231 KB is fine.
-- Classless fallback: `@picocss/pico@2.1.1/css/pico.classless.min.css`. It looks generic, so use it for forms only.
-- `open-props@1.7.23/open-props.min.css` gives easings, shadows and sizes as CSS vars, if you want ready tokens.
-- `@tailwindcss/browser@4.3.5/dist/index.global.js` (js_deps, side-effect import) loads and
-  compiles classes at runtime. **Frame only.** It costs 280 KB and a startup pass, so prefer plain CSS.
+## 2. Libraries by job
 
-### Icons (only search, close, pin, folder, file, plus content icons the user asked for)
-```yaml
-js_deps:
-  lucide-umd: lucide@1.76.0/dist/umd/lucide.min.js   # import 'lucide-umd'; lucide.createElement(lucide.Calendar)
-```
-Don't use `lucide@1.76.0/dist/esm/lucide.mjs`: it loads, but makes about 2,100 requests and takes 6–9 s.
-`lucide-static@1.76.0` has the same problem.
-Alternatives: `@tabler/icons-webfont@3.52.0/dist/tabler-icons.min.css` (styles, icon font) or
-`@phosphor-icons/web@2.1.2/src/regular/style.css` (styles). Both are untested in the frame and their fonts are woff2 from the package, so prove them first.
-Brand logos: `simple-icons@16.38.0/index.mjs` is 5 MB. Copy the single path into the view instead.
+Prefer a `@toast/view` component; a copied view's imports show them in use. When one is missing:
 
-### UI framework (only when state is real)
-```yaml
-js_deps:
-  htm-preact: htm@3.1.1/preact/standalone.module.js   # { html, render, useState, useEffect } — 12 KB, no build
-  petite-vue: petite-vue@0.4.1/dist/petite-vue.es.js  # 16 KB, v-scope on plain HTML
-  lit-html: lit-html@3.3.3/lit-html.js                # 7 KB templates
-```
-Plain DOM is fine for most small pages. Use `htm-preact` once there are lists with state, tabs or forms.
-
-### Charts
-```yaml
-js_deps:
-  chart.js: chart.js@4.6.1/dist/chart.js
-  "@kurkle/color": "@kurkle/color@0.3.4/dist/color.esm.js"   # required by chart.js; 0.3.x, not latest 0.6
-  echarts: echarts@6.1.0/dist/echarts.esm.min.js              # 1.1 MB; init(el,null,{renderer:'svg'})
-  uplot: uplot@1.6.32/dist/uPlot.esm.js                        # 142 KB, fastest time series
-styles:
-  - uplot@1.6.32/dist/uPlot.min.css
-```
-Pick by job: a **sparkline or KPI trend** uses inline SVG or uPlot. A **standard
-line, bar or donut** uses Chart.js (`Chart.register(...registerables)`, `animation:false` when
-reducedMotion). **Dense dashboards, heatmaps, treemaps, calendars or geo** use ECharts, with the svg renderer for crisp
-screenshots. Follow the `dataviz` skill for colour and marks. Avoid `apexcharts@8.9.1`, which makes unmapped
-template imports (`apexcharts/${module}`), and `frappe-charts`, which has had no release in years.
-
-### Motion (no drama; default is no motion)
-Use motion only for state changes (open, reorder, refresh), 150–200 ms opacity or position changes, and skip it when `ctx.look.reducedMotion`.
-Count-up, confetti and hand-drawn highlights fail T5 in ordinary UI: they are proven to load, but use them only when the user asks for them.
-```yaml
-js_deps:
-  motion-umd: motion@14.14.0/dist/motion.js        # import 'motion-umd'; Motion.animate(el,{opacity:[0,1]},{duration:.2})
-  animejs: animejs@4.5.0/dist/modules/index.js     # { animate, stagger }
-  countup.js: countup.js@2.10.1/dist/countUp.min.js  # { CountUp } for figures
-  canvas-confetti: canvas-confetti@1.9.4/dist/confetti.module.mjs   # done / celebration only
-  rough-notation: rough-notation@0.5.1/lib/rough-notation.esm.js     # hand-drawn highlight
-```
-`motion`'s ESM build (`dist/es/*`) imports `framer-motion` and `motion-dom` as bare packages, so use the UMD build.
-`gsap@3.15.1/dist/gsap.min.js` is UMD and works the same way, but its licence is GreenSock's
-"standard" licence, not MIT, so prefer Motion or anime.
-
-### Behaviour helpers
-```yaml
-js_deps:
-  "@floating-ui/dom": "@floating-ui/dom@1.8.0/dist/floating-ui.dom.browser.min.mjs"
-  "@floating-ui/core": "@floating-ui/core@1.8.0/dist/floating-ui.core.browser.min.mjs"   # needed
-  sortablejs: sortablejs@1.15.7/modular/sortable.esm.js     # drag reorder
-  dayjs-umd: dayjs@1.11.23/dayjs.min.js                     # import 'dayjs-umd'; globalThis.dayjs (ESM build 404s)
-  marked: marked@18.2.1/lib/marked.esm.js                   # markdown → HTML (sanitize your own input)
-```
-`tinykeys@4.0.1/dist/tinykeys.mjs` (keyboard shortcuts) has two relative imports and was not probed.
-`@lottiefiles/dotlottie-web@0.83.2/dist/index.js` is a single ESM file but needs a WASM fetch, which is untested.
+- **Charts:** a sparkline or KPI trend in inline SVG; a standard line, bar or donut with Chart.js; dense
+  dashboards, heatmaps, treemaps or calendars with ECharts on its svg renderer. Follow the `dataviz` skill for
+  colour and marks.
+- **Motion:** only for state changes (open, reorder, refresh), 150–200 ms, and none under reduced motion. Motion or
+  anime.js; count-up, confetti and hand-drawn highlights only when the person asks.
+- **Behaviour:** `@floating-ui/dom` for placement, `sortablejs` for drag reorder, `dayjs` for dates, `marked` for
+  markdown (sanitize your own input).
+- **Icons:** the app's own icons through `@toast/view` first; `lucide` for a content icon the person asked for.
 
 ---
 
@@ -172,7 +77,7 @@ not their type scale.
 
 ### Page (`config.pages`)
 - Page title in the window bar or toolbar, with no separate 24 px header block. Actions go as words on the toolbar row.
-- A library spread for a standard data shape (table, rows or list, comparison table, metrics, ranked, timeline), your own view for anything designed, branded or not one of those shapes. Neither is the default.
+- A found view whose guide means what the page shows; a view you write, or a copy redesigned, for anything designed, branded or that no found view draws.
 - One column of 680–760 px for reading. A grid only for peer items. Hierarchy from spacing (sections 24 px, rows 8 px) and weight, not borders.
 
 ### Dashboard
@@ -184,8 +89,7 @@ not their type scale.
 - Keyboard: ↑↓ Enter Esc. Don't show shortcut glyph strips. Put one line of words in the footer only if it is needed.
 
 ### Default look ("Toast native")
-Inherit the app font and the look's values (an app-window own view), or read the values the frame sets on `:root`
-(an isolated frame, with `@fontsource/pretendard` as the font). One accent: the brand value. Radius from the host. 4 px spacing grid. 13 and 12 px only. No shadows inside
+Inherit the font and the values the frame sets; `@toast/view` components already wear them. One accent: the brand value. Radius from the host. 4 px spacing grid. 13 and 12 px only. No shadows inside
 the window. Light and dark both checked.
 
 ---
@@ -193,10 +97,12 @@ the window. Light and dark both checked.
 ## 5. "Choose a look": the procedure before building
 
 1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Outputs section or a
-   page view (`kind: own`). Which `kind` of window.
+   page view. Which `kind` of window.
 2. **Look at what the user already has:** their worn look (`interface op=read`, `op=look_values`) and
    pages that already exist. A new view must look like it belongs next to them.
-3. **Choose spread or own view by the content:** a library spread for a standard data shape (table, rows or list, comparison table, metrics, ranked, timeline), your own view for anything designed, branded or not one of those shapes. Neither is the default. Search `find(op=spreads)` by format for the standard shapes.
+3. **Choose the view by the content:** search `find(op=views, query=<the format>)` and read a candidate's guide and
+   sample with `find(op=views, names=[<id>])`. Use a found view whose guide means what the section shows; copy the
+   closest with `author(op=view, from=<id>)` and redesign it, or write one, for anything designed or branded.
 4. **Make a mood board of 2–3 refs** from §3. Add one more only if the user named a vibe. For each, write
    *what to borrow* in one line, for example "Raycast: list rows 34 px, muted accessories; Linear:
    low-chroma neutrals; Apple widget: one job". Then check each against the bar in SKILL.md: a reference never overrides it. Put the three lines in your plan or result so
@@ -205,7 +111,7 @@ the window. Light and dark both checked.
    native" (§4). Name the refs you followed. Ask only for a missing source or approval, never a menu of looks: build
    it, show the picture, and the person says in plain words whether they accept it (SKILL.md step 6).
 6. **Lock the values before writing code:** inherited font, one accent (brand), host radius, 4 px spacing,
-   13/12 px only, and dark mode. Then write the pins from §2.
-7. **Build, then see it.** Picture it light and dark with `interface(op=preview, own_view=..., look=...)` for own views
+   13/12 px only, and dark mode. Then write the code.
+7. **Build, then see it.** Picture it light and dark with `interface(op=preview, preview_view={id, data}, skin=...)` for a view
    and `interface(op=preview, windows=[id], full=true)` for the page on the desk. Compare against the mood board lines and the §4 surface
    checklist before showing the user (the look loop).

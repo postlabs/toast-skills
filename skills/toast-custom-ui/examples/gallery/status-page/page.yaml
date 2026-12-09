@@ -1,10 +1,7 @@
 title: 이사 준비
 width: reading
 views:
-  - surface: none
-    spread: postlab.sp-f7539ca9988f41b79ae68e4099b2035a
-    slots: {label: lead.label, detail: lead.detail}
-    knobs: {icon: bell, to: ask}
-    value: value.json
-  - spread: postlab.sp-816752b3e5ee4bb2a7656ae160c4e659
+  - id: status
+    kind: view
+    view: <your handle>.status_page   # view.tsx in this folder, written with author(op=view)
     value: value.json

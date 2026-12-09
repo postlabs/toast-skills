@@ -1,6 +1,6 @@
 ---
 name: toast-custom-ui
-description: Design and build something a person will look at in Toast — a page, a dashboard, a page on a desk, a pop-out, an Outputs section, an own view or a window — or change the app's look (colours, type, corners, pictures, motion). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (pages, desk windows, Outputs sections, spreads, own views, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
+description: Design and build something a person will look at in Toast — a page, a dashboard, a page on a desk, a pop-out, an Outputs section, a view or a window — or change the app's look (colours, type, corners, pictures, motion). Use whenever the ask is to make, design, restyle or fix a UI surface on the user layer (pages, desk windows, Outputs sections, views, looks). The method is to decide the design, pick a finished picture to beat, build with real data, then look at the real surface and critique it against that picture until it holds up, and show the person the picture.
 ---
 
 # Design in Toast
@@ -18,12 +18,12 @@ Hold every surface to this. It is stated as what to do; the generated defaults b
    accent. Everything else is quieter.
 2. **The headline states the finding.** A section or page opens with what the content says ("84만 원 썼어요,
    지난달보다 12만 원 적어요"), not with what it is ("지출 요약").
-3. **One surface per thing.** A page view is already titled and laid on one sheet; content that is its own cards
-   or band takes `surface: none`. Never a card inside a card, never sheets of equal weight for unequal things.
+3. **One surface per thing.** A page view is already titled and laid on one sheet; never draw another card inside
+   it, and never sheets of equal weight for unequal things.
 4. **Colour means something.** Brand on the lead. Warning or danger only where something is wrong or waiting on
    the person. Everything else neutral. A colour on every row, bar or chip says nothing.
-5. **Type from the app's roles, not sizes.** Use the renderer's text roles (`display` / `metric` for the one
-   figure, `sectionTitle`, `title`, `body`, `caption` / `label` for meta) and the look's font. In your own code:
+5. **Type from the app's roles, not sizes.** Use the text roles of `@toast/view`'s `Text` (`display` / `metric` for the one
+   figure, `sectionTitle`, `title`, `body`, `caption` / `label` for meta) and the look's font. In your own CSS:
    13 px body, 12 px meta, one display figure at most, weights 400/500 (600 only for a window title).
 6. **The subject shapes the form.** A week reads as days with things in them; money as one figure and the
    purchases behind it, with the shop's photos; a plan as what is done, what is mine, what is next. Use the
@@ -47,7 +47,7 @@ These make agent-built UI look generated. Each is fine when the content asks for
 
 ## Desktop requests
 
-A desk, its pages, their feeds, places and look are built with [Build a desk](../toast-desk/SKILL.md). Keep this skill for the visual method and for drawing what no library layout shows. Discover current tool namespaces and read live contracts before using references.
+A desk, its pages, their feeds, places and look are built with [Build a desk](../toast-desk/SKILL.md). Keep this skill for the visual method and for writing a view. Discover current tool namespaces and read live contracts before using references.
 
 ## The method
 
@@ -79,12 +79,12 @@ decision yet. `reference/layout.md` has the reasoning on more cases.
 Before building, find a finished surface to hold yours against:
 - the person's own reference, if they gave one: it outranks everything here;
 - `examples/gallery/` — finished Toast pages with the note that made them; open the pictures;
-- the closest shipped spreads, searched by format (`find(op=spreads, query=<format in the person's words>)`, one search
-  per view of your note) and read with `find(op=spreads, uid=…, sections=[render])`. Draw the closest with your
-  data before deciding; a spread you have not seen drawn is a guess. For a view that is designed, branded or not a
-  standard data shape, your own view is the picture to build (step 4).
+- the closest shipped views, searched by format (`find(op=views, query=<format in the person's words>)`, one search
+  per view of your note) and read with `find(op=views, names=[<id>])`. Draw the closest with your data before
+  deciding (`render(view=<id>, value=...)`); a view you have not seen drawn is a guess. For a surface that is
+  designed or branded, the view you write is the picture to build (step 4).
 
-Name the picture you are beating in your plan. A spread the person has praised is kept, not redrawn.
+Name the picture you are beating in your plan. A view the person has praised is kept, not redrawn.
 
 ### 4. Build with real data, the frame first
 Use the person's real data and names from the first build: placeholders hide the long name, the empty day and the
@@ -94,14 +94,14 @@ wrapping title. Get the frame right before the content. The details for each kin
 |---|---|
 | A page, a dashboard, a list someone works through | `reference/page.md` |
 | A desk: its pages, places, feeds and look | `../toast-desk/SKILL.md` |
-| Something designed, branded or not a standard data shape: an own view | `reference/own-views.md` |
+| A view: finding one, copying and redesigning it, writing one | `reference/views.md` |
 | The app's look: colours, type, pictures, motion | `reference/looks.md` |
 | How to picture each surface | `reference/capture.md` |
 
-Pick the drawing by the content; neither is the default. A library spread draws the standard data shapes well (a
-table, rows or a list, a comparison table, metrics, a ranked list, a timeline) and follows the worn look with nothing
-to write. An own view fits anything designed, branded or not one of those shapes. Never a second value system,
-engine or hand-made mockup.
+Pick the view by the content: a shipped view whose guide means what the section shows follows the worn look with
+nothing to write; copy the closest and redesign it, or write one, for anything designed, branded or that no shipped
+view draws. A view you write draws its data and cannot call the app's actions; only the desk items Toast ships
+can. Never a second value system, engine or hand-made mockup.
 
 ### 5. Look, critique, refine
 Picture the real surface the person will see (`reference/capture.md`); a different surface does not count. Then
@@ -120,7 +120,7 @@ Name the three weakest things, fix them, picture again, and keep whichever versi
 there before adding anything. Stop only when you would put your picture beside the one you are beating without
 yours looking worse; at least two rounds. Check the empty case and the longest real name before you finish.
 
-If the platform stops you (a spread lacks a knob, a size is missing), say so in the result instead of working
+If the platform stops you (a view the person must approve, a size is missing), say so in the result instead of working
 around it with a weaker design.
 
 ### 6. Show the picture and ask
@@ -130,7 +130,7 @@ you could not reach). One result, not your drafts; list the rounds in a line eac
 
 ## Looks in short
 A look is how the whole app reads: values (colour, type, spacing, corners), images and motion, as plain data. A part
-redrawn from code is an own view or a whole frontend, never part of a look. Start from a shipped look and fill as few layers as the ask needs. A look changes existing surfaces: establish its scope, show a concrete preview, follow the live approval requirements and retain a way back. Do not repeatedly ask for authorization already given for the same scope. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
+redrawn from code is a view or a whole frontend, never part of a look. Start from a shipped look and fill as few layers as the ask needs. A look changes existing surfaces: establish its scope, show a concrete preview, follow the live approval requirements and retain a way back. Do not repeatedly ask for authorization already given for the same scope. Everything else is in `reference/looks.md` and `reference/look-recipes.md`.
 
 ## Before you say done
 - The layout note exists and the picture matches it.

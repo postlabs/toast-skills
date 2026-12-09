@@ -2,64 +2,6 @@
  "eyebrow": "신한카드 · 11월 1일–20일",
  "title": "11월에 84만 원 썼어요, 지난달보다 12만 원 적어요",
  "summary": "가장 큰 지출: 겨울 패딩 21만 9천 원",
- "currency": "₩",
- "monthsTitle": "6개월 동안",
- "months": [
-  {
-   "label": "6월",
-   "segments": [
-    {
-     "key": "past",
-     "value": 1020000
-    }
-   ]
-  },
-  {
-   "label": "7월",
-   "segments": [
-    {
-     "key": "past",
-     "value": 1180000
-    }
-   ]
-  },
-  {
-   "label": "8월",
-   "segments": [
-    {
-     "key": "past",
-     "value": 910000
-    }
-   ]
-  },
-  {
-   "label": "9월",
-   "segments": [
-    {
-     "key": "past",
-     "value": 990000
-    }
-   ]
-  },
-  {
-   "label": "10월",
-   "segments": [
-    {
-     "key": "past",
-     "value": 962000
-    }
-   ]
-  },
-  {
-   "label": "11월",
-   "segments": [
-    {
-     "key": "now",
-     "value": 841000
-    }
-   ]
-  }
- ],
  "latestTitle": "최근 지출",
  "latest": [
   {

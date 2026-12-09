@@ -1,6 +1,6 @@
 ---
 name: toast-desk
-description: Build or change the person's Toast desk from a plain request ("a desk with my mail, the weather and a notes page", "put my calendar on my desktop", "make the inbox page smaller"). Covers the desk's pages, the views on each page, the feeds that fill them, where each page sits on screen and the desk's look. Use for any desk, page-on-the-desktop or desk look request; pair with toast-custom-ui only when a view must be drawn from code.
+description: Build or change the person's Toast desk from a plain request ("a desk with my mail, the weather and a notes page", "put my calendar on my desktop", "make the inbox page smaller"). Covers the desk's pages, the views on each page, the feeds that fill them, where each page sits on screen and the desk's look. Use for any desk, page-on-the-desktop or desk look request; pair with toast-custom-ui when a view must be written.
 ---
 
 # Build a desk
@@ -13,8 +13,7 @@ Toast's HTTP API, read its source, or search the disk for its files; if a tool c
 ## Words
 
 Say **desk**, **page** and **view** to the person. A view is one part of a page: a list, a chart, a form, a note.
-The tools' fields use the same `views`; a library layout is a `spread` and where a page sits is a `window`. Use
-those two names only inside tool calls.
+The tools' fields use the same `views`; where a page sits is a `window`. Use that name only inside tool calls.
 
 ## What a desk is in the configuration
 
@@ -40,12 +39,12 @@ those two names only inside tool calls.
    so no account or service is chosen: never ask which one. A dough that needs a sign-in the person has not given
    yet still goes on the page: say which sign-in it waits for. Data the person writes themselves (notes, a list) needs no dough: it is a view that keeps rows
    (`keep`, below). When no dough fits, write one with the dough-authoring skill; never point a view at a URL.
-4. **A layout for each view.** `find(op=spreads, query=<the shape: list of messages, forecast, notes>)` returns
-   library layouts; read the chosen one's contract with `find(op=spreads, uid=<uid>)` for its slots. Pick by the
-   content; neither is the default. A view is a library spread when it is a standard data shape (a table, rows or a
-   list, a comparison table, metrics, a ranked list, a timeline): it follows the desk's look with nothing to write.
-   It is an own view (`kind: own`, toast-custom-ui) when the page is designed (a branded card, a scene, a custom
-   widget) or the data is not one of those shapes.
+4. **A view for each piece.** `find(op=views, query=<the shape: list of messages, forecast, notes>)` returns
+   views Toast ships; `find(op=views, names=[<id>])` reads one's guide and sample whole. A view draws the data it
+   is handed, shaped as its sample is: pick the one whose guide means what the page shows, and shape the feed's
+   output to it. When none fits, or the page is designed (a branded card, a scene, a custom widget), write one with
+   `author(op=view)`, copying the closest with `from` (toast-custom-ui). A view you write draws its data and
+   cannot call the app's actions; only the desk items Toast ships can.
 5. **Write it in one apply** (shape below): `interface(op=validate)` first with the same patch, fix what it
    refuses, then `interface(op=apply)`. A request to build something new is the go: build it without asking.
    When the read had no `desk`, follow with `interface(op=switch_desk, desk=<id>, revision=<new revision>)` so this
@@ -65,12 +64,10 @@ those two names only inside tool calls.
   "patch": {
     "pages": {
       "/pages/mail": {"title": "Mail", "icon": "inbox", "views": [
-        {"id": "inbox", "kind": "spread", "title": "Inbox",
-         "layout": [{"spread": "<layout uid>", "slots": {"items": "result.messages"}}],
+        {"id": "inbox", "kind": "view", "title": "Inbox", "view": "postlab.foundation.rows",
          "source": {"feed": {"dough": "<dough uid>", "inputs": {}, "refresh": {"every_minutes": 15}}}}]},
       "/pages/notes": {"title": "Notes", "icon": "file", "views": [
-        {"id": "notes", "kind": "spread", "title": "Notes",
-         "layout": [{"spread": "<layout uid>", "slots": {"items": "keep"}}],
+        {"id": "notes", "kind": "view", "title": "Notes", "view": "<a view that draws data.keep>",
          "keep": {"as": "list", "key": "id"}}]}
     },
     "put_desks": {"home": {"title": "Home", "pages": ["/pages/mail", "/pages/notes"],
@@ -81,9 +78,11 @@ those two names only inside tool calls.
 }
 ```
 
-- The `layout` entry's exact shape (spread uid, slots, knobs) comes from `interface(op=schema,
-  sections=["examples"])` and the layout's contract; copy them, do not guess. Slot paths start at the dough's whole
-  output (`result.<port>...`), or `keep` for kept rows.
+- A view is `{id, kind: "view", title?, view, value | source, keep?}`. The view reads the dough's whole output as
+  its data, so the dough's output has the shape the view's sample has; a different shape needs a convert step in
+  the dough or another view. `interface(op=schema, sections=["examples"])` has whole patches to copy.
+- A view still in your work folder is a draft: give it `chat: <your chat id>` so the page finds it, and publish
+  it with `author(op=finalize, ids=[<id>])` before the chat goes; say so in the answer.
 - A new desk goes in `put_desks` with its pages and their places in its own `windows`.
 - Changing the desk that is on: send the edited pages, and place a page with `add_windows` (`remove_windows` takes
   one away). `put_desks` on the desk that is on replaces its page list, so send all of it.
@@ -94,11 +93,11 @@ those two names only inside tool calls.
 
 - One job per small page, three or four things to touch at most: a desk page is glanced at, an app page is worked
   in. One figure that is the page's whole job may be large; everything else is body size.
-- Each view keeps three parts apart: what it shows (a layout), what fills it (a feed's dough) and, only where
+- Each view keeps three parts apart: what it shows (a view), what fills it (a feed's dough) and, only where
   judgment is needed (summarise, interpret, write), an agent. Showing saved data, refreshing and arithmetic need
   no agent.
-- No box inside the page's own card, no grip strips or menu dots. A layout meant for a full page that draws its own
-  border or is too large for a small page is the case for an own view.
+- No box inside the page's own card, no grip strips or menu dots. A view meant for a full page that draws its own
+  border or is too large for a small page is the case for writing one.
 - Restyling keeps what the person already approved: their right-click menus, refresh and kept rows.
 
 ## Feeds
@@ -113,7 +112,8 @@ chose in the answer, and the person changes it later.
 
 ## Notes and other kept rows
 
-A view with `keep: {as: "list", key: "id"}` and no feed holds the person's own rows. Fill or edit them with
+A view with `keep: {as: "list", key: "id"}` and no feed holds the person's own rows; the view reads them as
+`data.keep`, so it is one whose guide reads `keep` or one you write that draws it. Fill or edit them with
 `interface(op=keep, page=<path>, view=<id>, action=put, rows=[...])`. `keep: {as: "series"}` on a fed view keeps
 a history of every run.
 
@@ -152,8 +152,8 @@ the new desk is in the desk bar.
 
 ## Changing a desk later
 
-Read first; send only what changes. To restyle a view, change its layout's knobs or pick another layout; its feed
-stays. To move or resize a page, `add_windows` with the same id and the new `place`. To remove a page, remove its
+Read first; send only what changes. To restyle a view, pick another view or copy it with `author(op=view,
+from=<id>)` and redesign the copy; its feed stays. To move or resize a page, `add_windows` with the same id and the new `place`. To remove a page, remove its
 place and its page together. `interface(op=undo)` takes back the last change.
 
 ## Sharing a desk

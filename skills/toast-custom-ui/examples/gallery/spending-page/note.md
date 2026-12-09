@@ -9,6 +9,6 @@ Craft:           the rows: the shop's photos lead, amounts short (21.9만) and o
 Cut:             a month-by-month chart: the headline already says "12만 원 적어요"; category chips; a total per row
 ```
 
-First try: the spend_summary spread at reading width drew six full-width purple bars (one per month), each with
-its label on its own line. The chart was taller than the purchases and carried the accent six times. Cutting it
-made the headline the lead.
+First try: a month-by-month bar chart under the headline drew six full-width purple bars, each with its label on
+its own line. The chart was taller than the purchases and carried the accent six times. Cutting it made the
+headline the lead.
