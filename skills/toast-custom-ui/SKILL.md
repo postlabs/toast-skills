@@ -78,7 +78,7 @@ decision yet. `reference/layout.md` has the reasoning on more cases.
 ### 3. Pick the picture to beat
 Before building, find a finished surface to hold yours against:
 - the person's own reference, if they gave one: it outranks everything here;
-- `examples/gallery/` — finished Toast pages with the note that made them; open the pictures;
+- `examples/gallery/` — finished Toast pages with the note that made them; draw one to see it;
 - the closest shipped views, searched by format (`find(op=views, query=<format in the person's words>)`, one search
   per view of your note) and read with `find(op=views, names=[<id>])`. Draw the closest with your data before
   deciding (`render(view=<id>, value=...)`); a view you have not seen drawn is a guess. For a surface that is

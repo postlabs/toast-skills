@@ -55,7 +55,7 @@ plugin.json              the one source; edit this
 skills/toast-custom-ui/
   SKILL.md               the bar, the method, the generated defaults to catch
   reference/             page, views, layout reasoning, capture, outside libraries, looks
-  examples/gallery/      finished pages: picture, layout note, page patch and data
+  examples/gallery/      finished pages: layout note, view, page patch and data
   examples/looks/        looks (plain data)
   scripts/               shot-check.py, ui-lint.py
 skills/toast-desk/

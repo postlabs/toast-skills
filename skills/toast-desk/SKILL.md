@@ -130,17 +130,17 @@ Each place is `{id, page, kind, place}`:
 
 ## The desk's look
 
-The desk wears one look, separate from the app's own. A look is plain data: `id` (`user-...`), `name`, `base`,
-`values`, and for a desk optional `wallpaper` and `taskbar`. Give the new desk a look by its id in
-`put_desks.<id>.look` and put the look itself in the same apply's `looks: [look]`, so it installs with the desk.
-Value names are in `interface(op=schema, sections=["look_contract"])`; start from an installed look
-(`interface(op=looks)`, `read_look`) and change its values. A value the app cannot read is left out, and values that
+The desk wears one look, separate from the app's own; the tools call it a skin. A skin is plain data: `id`
+(`user-...`), `name`, `base`, `values`, and for a desk optional `wallpaper` and `taskbar`. Give the new desk a skin
+by its id in `put_desks.<id>.skin` and put the skin itself in the same apply's `skins: [skin]`, so it installs with
+the desk. Value names are in `interface(op=schema, sections=["skin_contract"])`; start from an installed skin
+(`interface(op=skins)`, `read_skin`) and change its values. A value the app cannot read is left out, and values that
 do not read on their ground are not worn: the answer's `unworn` says why.
 `wallpaper` is the Windows background while the desk is on: a picture embedded as `data:image/...`, or a Windows
 stock picture by name (`windows:<folder>/<file>`). `taskbar` is `{accent: "#rrggbb", on_taskbar?, see_through?,
 auto_hide?, icons?: center|left, mode?: light|dark}`; each field left out keeps the person's own, and Windows gets
-theirs back when the desk goes off. Leave `look` out for the stock look. Never change the app's own look
-(`patch.look`) for a desk.
+theirs back when the desk goes off. Leave `skin` out for the stock skin. Never change the app's own skin
+(`patch.skin`) for a desk.
 
 ## Seeing it on screen
 

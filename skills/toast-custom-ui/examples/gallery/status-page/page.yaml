@@ -4,4 +4,5 @@ views:
   - id: status
     kind: view
     view: <your handle>.status_page   # view.tsx in this folder, written with author(op=view)
-    value: value.json
+    chat: <this chat's id>   # while the view is a draft; drop it once finalized
+    value: {}   # the object in sample.json, parsed

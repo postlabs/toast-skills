@@ -6,8 +6,8 @@ designed or branded, copy the closest and redesign it, or write one. Whatever yo
 next to the app's own surfaces: the skin's values, its font, two type sizes.
 
 ## Finding one
-- `find(op=views, query=<the format, in the person's words>)` lists views with their guides; `find(op=views,
-  names=[<id>, ...])` reads guides and samples whole.
+- `find(op=views, query=<the format, in the person's words>)` lists views with their titles and summaries;
+  `find(op=views, names=[<id>, ...])` reads their guides and samples whole.
 - Draw the closest with your real data before deciding: `render(view=<id>, value=<data>, title=...)`. A view you
   have not seen drawn is a guess.
 - A view draws only the data it is handed, shaped as its sample is. Shape the data to the view (`bake(op=convert)`
@@ -31,7 +31,7 @@ A folder whose path is its id:
   same draft. The reply's `build` says whether it built; a failure names the file and line.
 - Draw it with `render(view=<its id>, value=...)`. Each draw is kept as a version: `versions(op=list, name=<id>)`
   lists them and `versions(op=back, name=<id>)` returns to one.
-- A view you write cannot call the app's actions: `action` and `watch` reject with code `unknown`, so it shows its
+- A view you write cannot call the app's actions: `action` rejects with code `unknown` and `watch` hands that code to its error callback, so it shows its
   data and changes nothing. Only the desk items Toast ships can call them. A copy of a desk item keeps its data
   and drops the controls that needed an action.
 

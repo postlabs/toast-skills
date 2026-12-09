@@ -13,7 +13,7 @@ outside library only for what those components do not draw: a chart kind they la
 - Pictures and fonts are files in the folder, imported (`import cover from './art/cover.webp'`), never a remote URL.
 - The view reaches no network unless `guide.md`'s front matter names the hosts (`hosts: [api.example.com]`), and
   each version that names one waits for the person's approval. Hand it data instead.
-- A view you write cannot call the app's actions: `action` and `watch` reject with code `unknown`. Only the desk
+- A view you write cannot call the app's actions: `action` rejects with code `unknown` and `watch` hands that code to its error callback. Only the desk
   items Toast ships can call them.
 
 ## 2. Libraries by job
@@ -98,7 +98,7 @@ the window. Light and dark both checked.
 
 1. **Name the surface and host** in one line: small desk page, page, dashboard or popout. Outputs section or a
    page view. Which `kind` of window.
-2. **Look at what the user already has:** their worn look (`interface op=read`, `op=look_values`) and
+2. **Look at what the user already has:** their worn look (`interface op=read`, `op=skin_values`) and
    pages that already exist. A new view must look like it belongs next to them.
 3. **Choose the view by the content:** search `find(op=views, query=<the format>)` and read a candidate's guide and
    sample with `find(op=views, names=[<id>])`. Use a found view whose guide means what the section shows; copy the
