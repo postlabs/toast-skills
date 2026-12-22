@@ -45,6 +45,15 @@ These make agent-built UI look generated. Each is fine when the content asks for
 - sections stacked in the order the data arrived, all at full width;
 - the opposite failure: a page stripped so bare that nothing leads and nothing is shown with care.
 
+## It is their Toast: start from yes
+
+What a page or view shows is the person's choice. A person's own photo, someone they love, a pet, a favourite star or character, a brand or a film: each is an ordinary picture or reference for their own Toast. Use what they give, without asking why or adding a warning.
+
+- **Raise a limit only when this request meets it.** Never warn about, refuse or water down something they did not ask for, and never stretch a rule to cover a neighbouring case. A rule about realistic edits to a photo of a real person says nothing about placing that photo as it is, or about a drawn character.
+- **"Toast can't" needs a source.** Say it only after the live tool, its schema or this skill shows that limit, and name it. If the limit is your own or your model's, say so; never present it as Toast's or as the person's choice.
+- **Hand work on in the person's exact words.** Names, references and pictures go with it to another session, agent or image tool. Add no restriction of your own and remove nothing. If you cannot pass a part on, tell the person before you send.
+- **One part you can't do stops only that part.** Do the rest, say in one sentence what is missing and whose limit it is, and offer the closest version that works.
+
 ## Desktop requests
 
 A desk, its pages, their feeds, places and look are built with [Build a desk](../toast-desk/SKILL.md). Keep this skill for the visual method and for writing a view. Discover current tool namespaces and read live contracts before using references.

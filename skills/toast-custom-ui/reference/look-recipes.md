@@ -23,7 +23,7 @@ Interface image slots require the image representation admitted by the schema, c
 
 ## Code and motion
 
-A personal look carries no code. With a shipped skin as its `base` it wears that skin's drawing code, but not its music, sound effects or speaking style. Code that draws one part is a view ([views](views.md)); code that replaces the whole app window is a `frontend` package, which starts from blank, not from the stock UI. One frontend is selected at a time, and page-scoped values do not imply page-scoped code.
+A personal look carries no code. With a shipped skin as its `base` it wears that skin's drawing code, but not its music, sound effects or speaking style. Animated WebP pictures work in it, a character's tone and voice come from a persona, and a skin packaged in the person's own kit can carry music and sound effects. Code that draws one part is a view ([views](views.md)); code that replaces the whole app window is a `frontend` package, which starts from blank, not from the stock UI. One frontend is selected at a time, and page-scoped values do not imply page-scoped code.
 
 A look's named motion covers only its declared targets. New character or task interactions belong in the component owning that state. Keep transitions brief; ambient motion may fulfill the requested look but must be quiet and pausable. Activity indicators follow real work. Reduced motion removes nonessential movement in authored components too.
 
