@@ -23,7 +23,7 @@ Interface image slots require the image representation admitted by the schema, c
 
 ## Code and motion
 
-A look carries no code. Code that draws one part is a view ([views](views.md)); code that replaces the whole app window is a `frontend` package, which starts from blank, not from the stock UI. One frontend is selected at a time, and page-scoped values do not imply page-scoped code.
+A personal look carries no code. With a shipped skin as its `base` it wears that skin's drawing code, but not its music, sound effects or speaking style. Code that draws one part is a view ([views](views.md)); code that replaces the whole app window is a `frontend` package, which starts from blank, not from the stock UI. One frontend is selected at a time, and page-scoped values do not imply page-scoped code.
 
 A look's named motion covers only its declared targets. New character or task interactions belong in the component owning that state. Keep transitions brief; ambient motion may fulfill the requested look but must be quiet and pausable. Activity indicators follow real work. Reduced motion removes nonessential movement in authored components too.
 
@@ -35,6 +35,6 @@ After applying, inspect the actual affected windows and interactions. If saving 
 
 ## Desktop packaging
 
-A page holds its views and their feeds. Read the dough's outputs and the view's guide, and hand the view the whole output shaped as its sample; use incremental navigation/window edits for individual changes. Picture wallpaper uses `desktop(op=change, background=...)` after reading desktop state. Live wallpaper uses an interface wallpaper window. A desk's taskbar and wallpaper are fields of the desk's skin, worn while the desk is on.
+A page holds its views and their feeds. Read the dough's outputs and the view's guide, and hand the view the whole output shaped as its sample; use incremental navigation/window edits for individual changes. Picture wallpaper uses `desktop(op=change, background=...)` after reading desktop state. Live wallpaper uses an interface wallpaper window. A desk's taskbar and wallpaper are fields of the desk's own look (`patch.desk_looks`), worn while the desk is on.
 
 Save a preset and check the exported bundle's dependencies and receiving-user bindings. Include assets and required code versions. Verify restoration rather than treating a copied asset or backup as a working importer. Shared packages carry no credentials or personal data. Read current undo scope and preserve a separate undo path for OS settings.
